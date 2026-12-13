@@ -16,7 +16,21 @@
     var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.role-chip[data-role-filter]'));
     var cards = Array.prototype.slice.call(document.querySelectorAll('.character-card[data-role]'));
     var statusEl = document.getElementById('role-status');
-    var stageLinks = Array.prototype.slice.call(document.querySelectorAll('.stage-actor[data-jump-target]'));
+    var stage = document.querySelector('.registry-stage');
+    var picker = stage.querySelector('.cast-picker');
+    var jump = document.getElementById('cast-jump');
+    var lines = {
+      fox: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-workshop-forge-wide-21x9.webp', 'I always test the hinges before I hang the door. Shall we try the smallest fix first?'],
+      badger: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-watchtower-monitoring-wide-21x9.webp', 'The mill needs a spare pair of paws. Who’s free once the market opens?'],
+      owl: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-library-studyhall-wide-21x9.webp', 'Page forty, third line down. That’s where the two accounts part company.'],
+      rabbit: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-guildhall-planner-wide-21x9.webp', 'A little space between appointments keeps one late train from spoiling the day.'],
+      mouse: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-hearthside-mailroom-wide-21x9.webp', 'I’ve put a date on every draft. Now we can settle which one really came last.'],
+      mole: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-watermill-automation-wide-21x9.webp', 'Hear that little knock every third turn? That’s where I’d start looking.'],
+      robin: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-stables-deployment-wide-21x9.webp', 'Last collection before dusk! Give me a name and a doorstep and I’ll do the rest.'],
+      otter: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-orchard-vale-village-wide-21x9.webp', 'You found us! Come sit by the bridge and tell me what you’ve tried so far.'],
+      squirrel: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-prosperity-grove-finance-wide-21x9.webp', 'One shelf for winter, one for today. A good ledger tells you which is which.'],
+      deer: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-countryside-route-map-wide-21x9.webp', 'Before we move the gate, let’s ask who uses the path beyond it.']
+    };
 
     var totalCount = cards.length;
     var roleCounts = { all: totalCount };
@@ -62,29 +76,47 @@
       });
     });
 
-    // Clickable hero stage actors smooth-scroll to their registry card and highlight it.
-    var highlightTimer = null;
-    stageLinks.forEach(function (link) {
-      link.addEventListener('click', function (event) {
-        var targetId = link.getAttribute('data-jump-target');
-        var card = targetId ? document.getElementById(targetId) : null;
-        if (!card) return;
-        event.preventDefault();
-
-        if (card.hidden) {
-          applyRoleFilter('all', false);
-        }
-
-        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-
-        cards.forEach(function (c) { c.classList.remove('is-highlighted'); });
-        card.classList.add('is-highlighted');
-        if (highlightTimer) window.clearTimeout(highlightTimer);
-        highlightTimer = window.setTimeout(function () {
-          card.classList.remove('is-highlighted');
-        }, 2200);
+    // Reuse each card's artwork and title so the stage stays in sync with the catalog.
+    cards.forEach(function (card, index) {
+      var label = document.createElement('label');
+      label.title = card.dataset.name;
+      var radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'cast';
+      radio.setAttribute('aria-label', card.dataset.name);
+      radio.checked = index === 0;
+      var portrait = card.querySelector('.avatar').cloneNode();
+      portrait.className = 'ov-avatar';
+      portrait.alt = '';
+      portrait.loading = 'eager';
+      label.append(radio, portrait);
+      picker.appendChild(label);
+      radio.addEventListener('change', function () {
+        var entry = lines[card.id.slice(5)];
+        var figure = stage.querySelector('.ov-scene__figure').cloneNode();
+        figure.src = card.querySelector('.character-stage-btn img').src;
+        stage.querySelector('.ov-scene__figure').replaceWith(figure);
+        stage.querySelector('.ov-scene__landscape').src = entry[0];
+        document.getElementById('cast-name').textContent = card.dataset.name;
+        document.getElementById('cast-line').textContent = '“' + entry[1] + '”';
+        jump.hash = card.id;
       });
+    });
+    picker.hidden = false;
+
+    var highlightTimer;
+    jump.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      var card = document.getElementById(jump.hash.slice(1));
+      if (!card) return;
+      event.preventDefault();
+      if (card.hidden) applyRoleFilter('all', true);
+      card.querySelector('.character-stage-btn').focus({ preventScroll: true });
+      card.scrollIntoView({ block: 'center' });
+      cards.forEach(function (c) { c.classList.remove('is-highlighted'); });
+      card.classList.add('is-highlighted');
+      window.clearTimeout(highlightTimer);
+      highlightTimer = window.setTimeout(function () { card.classList.remove('is-highlighted'); }, 2200);
     });
 
     // Accessible Fit-to-Screen Dialog Lightbox with Prev / Next navigation.
@@ -237,7 +269,7 @@
 
     if (lightbox) {
       lightbox.addEventListener('keydown', function (event) {
-        if (!lightbox.open) return;
+        if (!lightbox.open || (event.target === lbStage && lbStage.classList.contains('is-actual-size'))) return;
         if (event.key === 'ArrowLeft') {
           event.preventDefault();
           stepLightbox(-1);

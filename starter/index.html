@@ -13,7 +13,7 @@
       --ov-content: 1120px;
     }
 
-    .starter-guide .ov-header__identity h1 {
+    .starter-guide .ov-scene h1 {
       font-size: var(--ov-text-2xl);
     }
 
@@ -149,16 +149,16 @@
 
   <div class="ov-page">
     <main class="ov-shell ov-frame starter-guide" id="main-content">
-      <header class="ov-title-banner ov-header__identity">
-        <img
-          src="../src/assets/orchard-vale/heraldry/crest-orchard-tree-fullcolor-512.webp"
-          alt=""
-          width="96"
-          height="96"
-          decoding="async">
-        <div>
+      <header class="ov-scene">
+        <div class="ov-scene__view" aria-hidden="true">
+          <img class="ov-scene__landscape" src="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-guildhall-planner-wide-21x9.webp" width="2560" height="1080" fetchpriority="high" alt="" decoding="async">
+          <img class="ov-scene__figure" src="../src/assets/orchard-vale/characters/fullbody/character-badger-orchestrator-standing-1024.webp" width="768" height="768" fetchpriority="high" alt="" decoding="async">
+        </div>
+        <button type="button" class="ov-scene__lamp" data-ov-lantern hidden>Lantern light</button>
+        <div class="ov-scene__copy">
+          <p class="ov-kicker">Setup guide</p>
           <h1 id="page-title">Start a page with Orchard Vale</h1>
-          <p>Build a new HTML page or apply the theme to part of an existing site. You can run the starter directly in a browser with the theme files on disk.</p>
+          <p>Build a new page or theme part of an existing site. Try the lantern to see how a scene changes after dark.</p>
         </div>
       </header>
 
@@ -171,6 +171,7 @@
                 <li><a href="#new-page">Set up a new page</a></li>
                 <li><a href="#existing-page">Theme an existing page</a></li>
                 <li><a href="#ai-assistants">AI setup request</a></li>
+                <li><a href="#scene-example">Illustrated scene</a></li>
                 <li><a href="#live-example">Workspace example</a></li>
               </ul>
             </div>
@@ -277,6 +278,26 @@
           </section>
         </div>
       </div>
+
+      <details class="ov-panel starter-example" id="scene-example">
+        <summary>Add a character and a lantern</summary>
+        <div class="ov-panel__body ov-stack">
+          <p>Paste this section inside your themed page. These paths assume your HTML sits beside <code>src</code>. Choose a backdrop in the <a href="../demo/asset-pattern-library.html">pattern library</a> and swap the helper using the <a href="../demo/character-gallery.html">character registry</a>. The optional lantern button uses <code>orchard-vale.js</code>.</p>
+          <button type="button" class="ov-button" data-ov-copy data-ov-copy-target="#scene-html">Copy scene HTML</button>
+          <pre class="starter-code" id="scene-html" tabindex="0" aria-label="Illustrated scene HTML">&lt;header class=&quot;ov-scene&quot;&gt;
+  &lt;div class=&quot;ov-scene__view&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;img class=&quot;ov-scene__landscape&quot; src=&quot;src/assets/orchard-vale/scenes/ultrawide-21x9/scene-guildhall-planner-wide-21x9.webp&quot; width=&quot;2560&quot; height=&quot;1080&quot; decoding=&quot;async&quot; alt=&quot;&quot;&gt;
+    &lt;img class=&quot;ov-scene__figure&quot; src=&quot;src/assets/orchard-vale/characters/fullbody/character-badger-orchestrator-standing-1024.webp&quot; width=&quot;768&quot; height=&quot;768&quot; decoding=&quot;async&quot; alt=&quot;&quot;&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;ov-scene__lamp&quot; data-ov-lantern hidden&gt;Lantern light&lt;/button&gt;
+  &lt;div class=&quot;ov-scene__copy&quot;&gt;
+    &lt;p class=&quot;ov-kicker&quot;&gt;The guildhall&lt;/p&gt;
+    &lt;h2&gt;Welcome to Orchard Vale&lt;/h2&gt;
+    &lt;p&gt;Pull up a chair. There’s a place for you at the table.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</pre>
+        </div>
+      </details>
 
       <details class="ov-panel starter-example" id="live-example">
         <summary>Try the workspace example</summary>

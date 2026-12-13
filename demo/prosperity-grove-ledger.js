@@ -782,16 +782,22 @@
 
     host.innerHTML = '';
 
+    var balance = MONTHLY_BUDGETS[highest.cat] - (summary.byCategory[highest.cat] || 0);
+    var note = document.createElement('p');
+    note.className = 'ov-dispatch';
+    note.textContent = '“I’ve counted ' + highest.cat + ' twice. ' +
+      (balance < -0.005 ? 'We’re ' + fmtExact(balance) + ' over budget.'
+        : balance < 0.005 ? 'We’ve used the whole budget.'
+        : 'We have ' + fmtExact(balance) + ' left this month.') + '”';
+
     var good = document.createElement('div');
-    good.className = 'ov-callout ov-callout--confirmed';
-    good.innerHTML = '<strong>On track:</strong> ' + lowest.cat + ' spending is at ' + lowest.pct + '% of plan, helping keep net cash flow at ' + fmtSignedWhole(summary.netCashFlow) + '.';
+    good.className = 'ov-callout ' + (lowest.pct >= 100 ? 'ov-callout--watch' : 'ov-callout--confirmed');
+    good.textContent = lowest.cat + ' is at ' + lowest.pct + '% of plan. Net cash flow is ' + fmtSignedWhole(summary.netCashFlow) + '.';
 
     var watch = document.createElement('div');
-    watch.className = 'ov-callout ' + (highest.pct >= 100 ? 'ov-callout--warning' : 'ov-callout--watch');
-    watch.innerHTML = '<strong>Watch item:</strong> ' + highest.cat + ' is currently at ' + highest.pct + '% of its ' + fmtWhole(MONTHLY_BUDGETS[highest.cat]) + ' monthly budget.';
-
-    host.appendChild(good);
-    host.appendChild(watch);
+    watch.className = 'ov-callout ' + (balance <= 0 ? 'ov-callout--warning' : 'ov-callout--watch');
+    watch.textContent = highest.cat + ' has used ' + highest.pct + '% of its ' + fmtWhole(MONTHLY_BUDGETS[highest.cat]) + ' monthly budget.';
+    host.append(note, watch, good);
   }
 
   function syncCategoryChips() {

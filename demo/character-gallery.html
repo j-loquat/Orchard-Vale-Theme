@@ -24,67 +24,25 @@
 
   <div class="ov-page">
     <main class="ov-shell ov-frame registry-shell" id="main-content">
-      <header class="ov-header">
-        <section class="ov-title-banner ov-header__identity" aria-labelledby="page-title">
-          <img
-            src="../src/assets/orchard-vale/heraldry/crest-book-quill-fullcolor-512.webp"
-            alt="Orchard Vale guild crest"
-            width="96"
-            height="96"
-            decoding="async">
-          <div>
-            <p class="ov-kicker">Full-body characters and avatars</p>
-            <h1 id="page-title">Orchard Vale Character Registry</h1>
-            <p class="registry-subtitle">Transparent WebP woodland helpers and matching avatar portraits for task cards, advisors, empty states, assignees, and onboarding stewards.</p>
-          </div>
-        </section>
-
-        <section class="ov-panel ov-header__stats" aria-label="Character asset counts">
-          <article class="ov-panel ov-stat">
-            <strong>10</strong>
-            <span>Full-body helpers</span>
-          </article>
-          <article class="ov-panel ov-stat">
-            <strong>10</strong>
-            <span>Avatar portraits</span>
-          </article>
-          <article class="ov-panel ov-stat">
-            <strong>20</strong>
-            <span>WebP assets</span>
-          </article>
-        </section>
-      </header>
-
-      <section class="ov-panel ov-panel--ornate stage-panel" aria-labelledby="stage-title">
-        <div class="stage-panel__grid">
-          <div class="stage-copy">
-            <p class="ov-kicker">Cast Overview</p>
-            <h2 id="stage-title">A working guild of specialists</h2>
-            <p>Select any featured steward on the stage to jump directly to their registry card, inspect full-resolution artwork, or copy their WebP paths.</p>
-          </div>
-
-          <div class="character-stage" aria-label="Featured Orchard Vale characters">
-            <a class="stage-actor" href="#char-deer" data-jump-target="char-deer">
-              <img src="../src/assets/orchard-vale/characters/fullbody/character-deer-governance-standing-1024.webp" alt="Deer Governance Steward" width="220" height="220" decoding="async">
-              <span class="stage-label"><strong>Deer</strong><span>Governance</span></span>
-            </a>
-            <a class="stage-actor" href="#char-fox" data-jump-target="char-fox">
-              <img src="../src/assets/orchard-vale/characters/fullbody/character-fox-implementer-standing-1024.webp" alt="Fox Implementer" width="220" height="220" decoding="async">
-              <span class="stage-label"><strong>Fox</strong><span>Implementer</span></span>
-            </a>
-            <a class="stage-actor" href="#char-owl" data-jump-target="char-owl">
-              <img src="../src/assets/orchard-vale/characters/fullbody/character-owl-scholar-seated-1024.webp" alt="Owl Scholar" width="220" height="220" decoding="async">
-              <span class="stage-label"><strong>Owl</strong><span>Scholar</span></span>
-            </a>
-            <a class="stage-actor" href="#char-rabbit" data-jump-target="char-rabbit">
-              <img src="../src/assets/orchard-vale/characters/fullbody/character-rabbit-planner-standing-1024.webp" alt="Rabbit Planner" width="220" height="220" decoding="async">
-              <span class="stage-label"><strong>Rabbit</strong><span>Planner</span></span>
-            </a>
-          </div>
+      <header class="ov-scene registry-stage" aria-labelledby="page-title">
+        <div class="ov-scene__view" aria-hidden="true">
+          <img class="ov-scene__landscape" src="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-workshop-forge-wide-21x9.webp" alt="" width="2560" height="1080" fetchpriority="high" decoding="async">
+          <img class="ov-scene__figure" src="../src/assets/orchard-vale/characters/fullbody/character-fox-implementer-standing-1024.webp" alt="" width="768" height="768" fetchpriority="high" decoding="async">
         </div>
-      </section>
-
-      <hr class="ov-divider" aria-hidden="true">
+        <button class="ov-scene__lamp" type="button" data-ov-lantern hidden>Lantern light</button>
+        <div class="ov-scene__copy">
+          <p class="ov-kicker">Orchard Vale &middot; Ten woodland helpers</p>
+          <h1 id="page-title">Character Registry</h1>
+          <fieldset class="cast-picker" hidden>
+            <legend>Choose a character</legend>
+          </fieldset>
+          <div aria-live="polite" aria-atomic="true">
+            <h2 id="cast-name">Fox Implementer</h2>
+            <blockquote id="cast-line">“I always test the hinges before I hang the door. Shall we try the smallest fix first?”</blockquote>
+          </div>
+          <a class="ov-button ov-button--brass" id="cast-jump" href="#char-fox">View artwork &amp; copy paths &darr;</a>
+        </div>
+      </header>
 
       <section class="ov-panel roster-panel" aria-labelledby="roster-title">
         <div class="ov-panel-title roster-panel__head">
@@ -124,7 +82,7 @@
                   data-lightbox-trigger
                   data-lb-title="Fox Implementer — Avatar Portrait"
                   data-lb-role="Build &amp; Engineering"
-                  data-lb-variant="Avatar 512×512 WebP"
+                  data-lb-variant="Avatar 256×256 WebP"
                   data-lb-path="src/assets/orchard-vale/characters/avatars/avatar-fox-implementer-focused-512.webp"
                   data-lb-src="../src/assets/orchard-vale/characters/avatars/avatar-fox-implementer-focused-512.webp"
                   aria-label="Inspect Fox Implementer avatar portrait in lightbox">
@@ -137,7 +95,7 @@
                 data-lightbox-trigger
                 data-lb-title="Fox Implementer — Full-Body Helper"
                 data-lb-role="Build &amp; Engineering"
-                data-lb-variant="Full-Body 1024×1024 WebP"
+                data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-fox-implementer-standing-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-fox-implementer-standing-1024.webp"
                 aria-label="Inspect Fox Implementer full-body artwork in lightbox">
@@ -169,7 +127,7 @@
                   data-lightbox-trigger
                   data-lb-title="Badger Orchestrator — Avatar Portrait"
                   data-lb-role="Leadership &amp; Strategy"
-                  data-lb-variant="Avatar 512×512 WebP"
+                  data-lb-variant="Avatar 256×256 WebP"
                   data-lb-path="src/assets/orchard-vale/characters/avatars/avatar-badger-orchestrator-neutral-512.webp"
                   data-lb-src="../src/assets/orchard-vale/characters/avatars/avatar-badger-orchestrator-neutral-512.webp"
                   aria-label="Inspect Badger Orchestrator avatar portrait in lightbox">
@@ -182,7 +140,7 @@
                 data-lightbox-trigger
                 data-lb-title="Badger Orchestrator — Full-Body Helper"
                 data-lb-role="Leadership &amp; Strategy"
-                data-lb-variant="Full-Body 1024×1024 WebP"
+                data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-badger-orchestrator-standing-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-badger-orchestrator-standing-1024.webp"
                 aria-label="Inspect Badger Orchestrator full-body artwork in lightbox">
@@ -214,7 +172,7 @@
                   data-lightbox-trigger
                   data-lb-title="Owl Scholar — Avatar Portrait"
                   data-lb-role="Research &amp; Records"
-                  data-lb-variant="Avatar 512×512 WebP"
+                  data-lb-variant="Avatar 256×256 WebP"
                   data-lb-path="src/assets/orchard-vale/characters/avatars/avatar-owl-scholar-neutral-512.webp"
                   data-lb-src="../src/assets/orchard-vale/characters/avatars/avatar-owl-scholar-neutral-512.webp"
                   aria-label="Inspect Owl Scholar avatar portrait in lightbox">
@@ -227,7 +185,7 @@
                 data-lightbox-trigger
                 data-lb-title="Owl Scholar — Full-Body Helper"
                 data-lb-role="Research &amp; Records"
-                data-lb-variant="Full-Body 1024×1024 WebP"
+                data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-owl-scholar-seated-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-owl-scholar-seated-1024.webp"
                 aria-label="Inspect Owl Scholar full-body artwork in lightbox">
@@ -259,7 +217,7 @@
                   data-lightbox-trigger
                   data-lb-title="Rabbit Planner — Avatar Portrait"
                   data-lb-role="Leadership &amp; Strategy"
-                  data-lb-variant="Avatar 512×512 WebP"
+                  data-lb-variant="Avatar 256×256 WebP"
                   data-lb-path="src/assets/orchard-vale/characters/avatars/avatar-rabbit-planner-attentive-512.webp"
                   data-lb-src="../src/assets/orchard-vale/characters/avatars/avatar-rabbit-planner-attentive-512.webp"
                   aria-label="Inspect Rabbit Planner avatar portrait in lightbox">
@@ -272,7 +230,7 @@
                 data-lightbox-trigger
                 data-lb-title="Rabbit Planner — Full-Body Helper"
                 data-lb-role="Leadership &amp; Strategy"
-                data-lb-variant="Full-Body 1024×1024 WebP"
+                data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-rabbit-planner-standing-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-rabbit-planner-standing-1024.webp"
                 aria-label="Inspect Rabbit Planner full-body artwork in lightbox">
@@ -304,7 +262,7 @@
                   data-lightbox-trigger
                   data-lb-title="Mouse Clerk — Avatar Portrait"
                   data-lb-role="Research &amp; Records"
-                  data-lb-variant="Avatar 512×512 WebP"
+                  data-lb-variant="Avatar 256×256 WebP"
                   data-lb-path="src/assets/orchard-vale/characters/avatars/avatar-mouse-clerk-cheerful-512.webp"
                   data-lb-src="../src/assets/orchard-vale/characters/avatars/avatar-mouse-clerk-cheerful-512.webp"
                   aria-label="Inspect Mouse Clerk avatar portrait in lightbox">
@@ -317,7 +275,7 @@
                 data-lightbox-trigger
                 data-lb-title="Mouse Clerk — Full-Body Helper"
                 data-lb-role="Research &amp; Records"
-                data-lb-variant="Full-Body 1024×1024 WebP"
+                data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-mouse-clerk-seated-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-mouse-clerk-seated-1024.webp"
                 aria-label="Inspect Mouse Clerk full-body artwork in lightbox">
@@ -349,7 +307,7 @@
                   data-lightbox-trigger
                   data-lb-title="Mole Engineer — Avatar Portrait"
                   data-lb-role="Build &amp; Engineering"
-                  data-lb-variant="Avatar 512×512 WebP"
+                  data-lb-variant="Avatar 256×256 WebP"
                   data-lb-path="src/assets/orchard-vale/characters/avatars/avatar-mole-engineer-focused-512.webp"
                   data-lb-src="../src/assets/orchard-vale/characters/avatars/avatar-mole-engineer-focused-512.webp"
                   aria-label="Inspect Mole Engineer avatar portrait in lightbox">
@@ -362,7 +320,7 @@
                 data-lightbox-trigger
                 data-lb-title="Mole Engineer — Full-Body Helper"
                 data-lb-role="Build &amp; Engineering"
-                data-lb-variant="Full-Body 1024×1024 WebP"
+                data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-mole-engineer-kneeling-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-mole-engineer-kneeling-1024.webp"
                 aria-label="Inspect Mole Engineer full-body artwork in lightbox">
@@ -394,7 +352,7 @@
                   data-lightbox-trigger
                   data-lb-title="Robin Courier — Avatar Portrait"
                   data-lb-role="Operations &amp; Delivery"
-                  data-lb-variant="Avatar 512×512 WebP"
+                  data-lb-variant="Avatar 256×256 WebP"
                   data-lb-path="src/assets/orchard-vale/characters/avatars/avatar-robin-courier-alert-512.webp"
                   data-lb-src="../src/assets/orchard-vale/characters/avatars/avatar-robin-courier-alert-512.webp"
                   aria-label="Inspect Robin Courier avatar portrait in lightbox">
@@ -407,7 +365,7 @@
                 data-lightbox-trigger
                 data-lb-title="Robin Courier — Full-Body Helper"
                 data-lb-role="Operations &amp; Delivery"
-                data-lb-variant="Full-Body 1024×1024 WebP"
+                data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-robin-courier-perched-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-robin-courier-perched-1024.webp"
                 aria-label="Inspect Robin Courier full-body artwork in lightbox">
@@ -439,7 +397,7 @@
                   data-lightbox-trigger
                   data-lb-title="Otter Success Steward — Avatar Portrait"
                   data-lb-role="Operations &amp; Delivery"
-                  data-lb-variant="Avatar 512×512 WebP"
+                  data-lb-variant="Avatar 256×256 WebP"
                   data-lb-path="src/assets/orchard-vale/characters/avatars/avatar-otter-success-warm-512.webp"
                   data-lb-src="../src/assets/orchard-vale/characters/avatars/avatar-otter-success-warm-512.webp"
                   aria-label="Inspect Otter Success Steward avatar portrait in lightbox">
@@ -452,7 +410,7 @@
                 data-lightbox-trigger
                 data-lb-title="Otter Success Steward — Full-Body Helper"
                 data-lb-role="Operations &amp; Delivery"
-                data-lb-variant="Full-Body 1024×1024 WebP"
+                data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-otter-success-standing-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-otter-success-standing-1024.webp"
                 aria-label="Inspect Otter Success Steward full-body artwork in lightbox">
@@ -484,7 +442,7 @@
                   data-lightbox-trigger
                   data-lb-title="Squirrel Resource Keeper — Avatar Portrait"
                   data-lb-role="Operations &amp; Delivery"
-                  data-lb-variant="Avatar 512×512 WebP"
+                  data-lb-variant="Avatar 256×256 WebP"
                   data-lb-path="src/assets/orchard-vale/characters/avatars/avatar-squirrel-resource-manager-busy-512.webp"
                   data-lb-src="../src/assets/orchard-vale/characters/avatars/avatar-squirrel-resource-manager-busy-512.webp"
                   aria-label="Inspect Squirrel Resource Keeper avatar portrait in lightbox">
@@ -497,7 +455,7 @@
                 data-lightbox-trigger
                 data-lb-title="Squirrel Resource Keeper — Full-Body Helper"
                 data-lb-role="Operations &amp; Delivery"
-                data-lb-variant="Full-Body 1024×1024 WebP"
+                data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-squirrel-resource-manager-standing-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-squirrel-resource-manager-standing-1024.webp"
                 aria-label="Inspect Squirrel Resource Keeper full-body artwork in lightbox">
@@ -529,7 +487,7 @@
                   data-lightbox-trigger
                   data-lb-title="Deer Governance Steward — Avatar Portrait"
                   data-lb-role="Leadership &amp; Strategy"
-                  data-lb-variant="Avatar 512×512 WebP"
+                  data-lb-variant="Avatar 256×256 WebP"
                   data-lb-path="src/assets/orchard-vale/characters/avatars/avatar-deer-governance-calm-512.webp"
                   data-lb-src="../src/assets/orchard-vale/characters/avatars/avatar-deer-governance-calm-512.webp"
                   aria-label="Inspect Deer Governance Steward avatar portrait in lightbox">
@@ -542,7 +500,7 @@
                 data-lightbox-trigger
                 data-lb-title="Deer Governance Steward — Full-Body Helper"
                 data-lb-role="Leadership &amp; Strategy"
-                data-lb-variant="Full-Body 1024×1024 WebP"
+                data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-deer-governance-standing-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-deer-governance-standing-1024.webp"
                 aria-label="Inspect Deer Governance Steward full-body artwork in lightbox">
@@ -629,7 +587,7 @@
       </div>
     </div>
 
-    <div class="ov-dialog__body char-lb-stage" id="char-lb-stage">
+    <div class="ov-dialog__body char-lb-stage" id="char-lb-stage" tabindex="0" role="region" aria-label="Artwork preview. Use arrow keys to pan at actual size.">
       <img id="char-lb-image" src="../src/assets/orchard-vale/characters/fullbody/character-fox-implementer-standing-1024.webp" alt="Selected Orchard Vale character artwork" decoding="async" loading="lazy" width="768" height="768">
     </div>
 

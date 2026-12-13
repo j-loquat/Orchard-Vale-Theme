@@ -36,7 +36,7 @@
           <div>
             <p class="ov-kicker">Assets and components</p>
             <h1 id="page-title">Orchard Vale Pattern Library</h1>
-            <p class="workbench-subtitle">Browse 301 assets, preview them on different backgrounds, and copy file paths or snippets. Open Component Examples to see the theme in use.</p>
+            <p class="workbench-subtitle">Browse 301 assets, preview surfaces, and copy snippets. Open Component Examples to pair a woodland helper with a backdrop and build a scene.</p>
           </div>
         </section>
 
@@ -163,7 +163,7 @@
             <div class="family-banner">
               <div>
                 <h2>Component Examples</h2>
-                <p>Try buttons and motion, and see how status labels, callouts, charts, and empty states look in a page. Use these examples as starting points for your own interface.</p>
+                <p>Build an illustrated scene or try the buttons, motion, status labels, callouts, charts, and empty states.</p>
               </div>
             </div>
 
@@ -178,6 +178,33 @@
                   </ol>
                 </div>
               </details>
+
+              <section class="ov-panel" aria-labelledby="scene-builder-title">
+                <h3 class="ov-panel-title" id="scene-builder-title">Build a scene</h3>
+                <div class="ov-panel__body ov-stack">
+                  <div class="scene-options">
+                    <label class="ov-field-group">Backdrop<select class="ov-select" id="scene-backdrop"></select></label>
+                    <label class="ov-field-group">Character<select class="ov-select" id="scene-character"></select></label>
+                    <label class="ov-field-group">Heading<input class="ov-input" id="scene-heading" value="The mill at dusk" maxlength="65"></label>
+                    <button class="ov-button ov-button--brass" type="button" id="copy-scene">Copy scene HTML</button>
+                  </div>
+                  <div id="scene-preview">
+                    <section class="ov-scene" data-ov-light="lantern">
+                      <div class="ov-scene__view" aria-hidden="true">
+                        <img class="ov-scene__landscape" src="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-watermill-automation-wide-21x9.webp" alt="" width="2560" height="1080" decoding="async" loading="lazy">
+                        <img class="ov-scene__figure" src="../src/assets/orchard-vale/characters/fullbody/character-mole-engineer-kneeling-1024.webp" alt="" width="768" height="768" decoding="async" loading="lazy">
+                      </div>
+                      <button class="ov-scene__lamp" type="button" data-ov-lantern hidden>Lantern light</button>
+                      <div class="ov-scene__copy">
+                        <p class="ov-kicker">Orchard Vale</p>
+                        <h2>The mill at dusk</h2>
+                        <p>Come in and warm your paws. There’s still time for one more job before supper.</p>
+                      </div>
+                    </section>
+                  </div>
+                  <p class="recipe-lead">Try the lantern in the preview. Your copy keeps the current light and assumes the page sits beside <code>src</code>. Load the theme CSS and JavaScript as shown in the <a href="../starter/index.html#scene-example">setup guide</a>.</p>
+                </div>
+              </section>
 
               <section class="ov-panel ov-panel--ornate" aria-labelledby="recipe-sprites-title">
                 <div class="ov-panel-title recipe-head-split">

@@ -554,6 +554,39 @@
       });
     }
 
+    // Compose a real theme section from the local manifest. Export only the scene.
+    var preview = document.querySelector('#scene-preview .ov-scene');
+    function addChoices(id, part, choices) {
+      var select = document.getElementById(id);
+      var image = preview.querySelector(part);
+      choices.forEach(function (asset) {
+        var name = asset.title.replace(/^(Scene|Character) /, '').replace(/ (Wide|Perched|Kneeling|Standing|Seated)$/, '');
+        if (asset.family === 'scenes') name += asset.subpack === 'wide-16x9' ? ' (16:9)' : ' (21:9)';
+        var option = new Option(name, asset.path);
+        option.selected = image.getAttribute('src') === '../' + asset.path;
+        select.add(option);
+      });
+      select.addEventListener('change', function () {
+        var asset = choices[select.selectedIndex];
+        image.src = '../' + asset.path;
+        image.width = asset.width;
+        image.height = asset.height;
+      });
+    }
+    addChoices('scene-backdrop', '.ov-scene__landscape', manifest.filter(function (a) { return a.family === 'scenes'; }));
+    addChoices('scene-character', '.ov-scene__figure', manifest.filter(function (a) { return a.subpack === 'fullbody'; }));
+    document.getElementById('scene-heading').addEventListener('input', function (event) {
+      preview.querySelector('h2').textContent = event.target.value.trim() || 'Welcome to Orchard Vale';
+    });
+    document.getElementById('copy-scene').addEventListener('click', function () {
+      var copy = preview.cloneNode(true);
+      var glow = copy.querySelector('.ov-scene__glow');
+      if (glow) glow.remove();
+      copy.querySelector('button').hidden = true;
+      var html = copy.outerHTML.replace(/^ {20}/gm, '').replaceAll('src="../src/', 'src="src/');
+      copyWithFeedback(html, 'Copied the illustrated scene.');
+    });
+
     // Component example controls.
     var spritesToggle = document.getElementById('sprites-toggle');
     var spriteGrid = document.getElementById('sprite-showcase-grid');

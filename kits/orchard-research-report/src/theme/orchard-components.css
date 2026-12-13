@@ -13,28 +13,28 @@
     min-width: 0;
     color: var(--ov-paper);
     background:
-      linear-gradient(rgba(57, 36, 17, 0.52), rgba(57, 36, 17, 0.62)),
+      linear-gradient(90deg, #2415079c, #562b0f2e 17%, #572e1221 80%, #25150899),
       var(--ov-tex-walnut);
     background-color: var(--ov-wood);
     border: 4px solid var(--ov-wood-dark);
-    box-shadow: inset 0 0 0 2px rgba(229, 189, 88, 0.4), var(--ov-elev-3);
+    box-shadow: inset 0 0 0 2px #d5ab5b99, inset 0 4px 3px #ffc97570, inset 0 -6px 9px #1e0c05, var(--ov-elev-3);
   }
 
   .ov-panel {
     min-width: 0;
     color: var(--ov-ink);
     background:
-      linear-gradient(rgba(248, 237, 207, 0.9), rgba(248, 237, 207, 0.97)),
+      radial-gradient(ellipse at 42% 25%, #fff5daab, #f8edcf80 72%, #e4bb7045),
       var(--ov-tex-parchment);
     background-color: var(--ov-paper);
     border: 2px solid var(--ov-walnut);
     border-radius: var(--ov-radius-sm);
-    box-shadow: var(--ov-inset-brass), var(--ov-elev-2);
+    box-shadow: inset 0 1px 0 #fffae2, inset 0 0 16px #9e64162b, var(--ov-inset-brass), 0 2px 0 #26100580, var(--ov-elev-2);
   }
 
   .ov-panel--aged {
     background:
-      linear-gradient(rgba(248, 237, 207, 0.86), rgba(239, 217, 167, 0.96)),
+      linear-gradient(128deg, #ffefcda3, #f0d69c73),
       var(--ov-tex-parchment-aged);
     background-color: var(--ov-paper-warm);
   }
@@ -43,7 +43,7 @@
   .ov-dark-surface {
     color: var(--ov-paper);
     background:
-      linear-gradient(rgba(23, 56, 32, 0.93), rgba(15, 40, 24, 0.98)),
+      linear-gradient(135deg, #193d26b3, #0a231bee),
       var(--ov-tex-signboard);
     background-color: var(--ov-forest);
     border-color: var(--ov-brass-dark);
@@ -80,7 +80,7 @@
     font-size: var(--ov-text-lg);
     line-height: 1.1;
     background:
-      linear-gradient(180deg, rgba(36, 84, 50, 0.9), rgba(23, 56, 32, 0.94) 48%, rgba(15, 40, 24, 0.98)),
+      linear-gradient(180deg, #365a30a6, #143d25a6 43%, #09281ceb),
       var(--ov-tex-signboard);
     background-color: var(--ov-forest);
     background-size: auto, 420px 420px;
@@ -88,7 +88,7 @@
     box-shadow:
       inset 0 0 0 2px rgba(15, 40, 24, 0.95),
       inset 0 0 0 3px rgba(229, 189, 88, 0.62),
-      inset 0 1px 0 4px rgba(255, 246, 214, 0.04);
+      inset 0 4px 2px #ffecb14a, 0 3px 5px #532c0e40;
     text-shadow: 0 1px 1px #000;
   }
 
@@ -102,11 +102,11 @@
     min-width: 0;
     color: var(--ov-paper);
     background:
-      linear-gradient(90deg, rgba(15, 40, 24, 0.99), rgba(23, 56, 32, 0.9)),
+      radial-gradient(ellipse at 25% 0%, #2045268c, #0b281eda 85%),
       var(--ov-tex-signboard);
     background-color: var(--ov-forest);
     border: 3px solid var(--ov-walnut);
-    box-shadow: inset 0 0 0 3px rgba(201, 150, 46, 0.38), 0 8px 18px var(--ov-shadow);
+    box-shadow: inset 0 0 0 2px #241407, inset 0 0 0 3px #d4aa58, inset 0 0 22px #080e0aac, 0 3px 0 #1c1008, 0 8px 18px var(--ov-shadow);
   }
 
   .ov-title-banner :where(h1, h2, h3) {
@@ -133,7 +133,7 @@
     min-width: 0;
     padding: 14px 16px;
     color: var(--ov-ink);
-    background: linear-gradient(rgba(255, 250, 240, 0.7), rgba(248, 237, 207, 0.92));
+    background: linear-gradient(150deg, #fffaf0b0, #f8edcfa6), var(--ov-tex-parchment);
     background-color: var(--ov-paper);
     border: 1px solid rgba(112, 72, 38, 0.5);
     border-radius: var(--ov-radius-sm);
@@ -453,7 +453,8 @@
     animation: ov-sprite-play var(--ov-dur-sprite) steps(8) infinite;
   }
 
-  .ov-sprite--once { animation-iteration-count: 1; animation-fill-mode: forwards; }
+  .ov-sprite--once { animation: ov-sprite-once var(--ov-dur-sprite) steps(7) 1 forwards; }
+  @keyframes ov-sprite-once { to { background-position: calc(var(--ov-sprite-size) * -7) 0; } }
   .ov-sprite--paused { animation-play-state: paused; }
   .ov-sprite--sm { --ov-sprite-size: 40px; }
   .ov-sprite--lg { --ov-sprite-size: 128px; }
@@ -556,7 +557,7 @@
   .ov-button--brass:focus-visible,
   .ov-button--brass:active {
     color: var(--ov-ink);
-    background: linear-gradient(var(--ov-brass-light), var(--ov-brass));
+    background: linear-gradient(#ffe89ec7, #e8b74aab 48%, #d09630c9), var(--ov-tex-brass) center / 320px;
   }
 
   .ov-button--brass:hover,
@@ -949,7 +950,7 @@
     color: var(--ov-paper);
     font: 700 var(--ov-text-sm)/1.2 var(--ov-ui);
     background:
-      linear-gradient(rgba(24, 16, 6, 0.84), rgba(24, 16, 6, 0.94)),
+      linear-gradient(#371f0c91, #1a0d04cf),
       var(--ov-tex-walnut);
     background-color: var(--ov-wood);
     background-size: auto, 420px 420px;
@@ -957,13 +958,13 @@
     box-shadow: inset 0 -3px 0 rgba(24, 16, 6, 0.9), inset 0 -4px 0 rgba(229, 189, 88, 0.3), 0 3px 10px rgba(0, 0, 0, 0.35);
   }
 
-  .ov-demo-bar a {
+  .ov-demo-bar a:not(.ov-button) {
     color: var(--ov-link-dark);
     font-weight: 800;
     text-decoration: none;
   }
 
-  .ov-demo-bar a:hover {
+  .ov-demo-bar a:not(.ov-button):hover {
     color: var(--ov-link-dark-hover);
     text-decoration: underline;
   }
@@ -1609,6 +1610,7 @@
     background: var(--ov-paper);
     border: 2px solid var(--ov-brass-dark);
     border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--ov-brass-light), 0 2px 4px #35150654;
   }
 
   .ov-avatar--sm { width: 32px; height: 32px; }

@@ -512,7 +512,9 @@
     if (sprite) {
       sprite.className = 'ov-sprite ov-sprite--sm ov-sprite--quill';
     }
-    if (label) label.textContent = 'Verifying against 28 sources...';
+    var observation = document.getElementById('analyst-observation');
+    observation.textContent = 'I’m following the footnotes in the sample report. Two claims are still open.';
+    if (label) label.textContent = 'Checking 28 sample sources...';
 
     window.setTimeout(function () {
       state.factCheckRunning = false;
@@ -521,7 +523,8 @@
       if (sprite) {
         sprite.className = 'ov-sprite ov-sprite--sm ov-sprite--shield ov-sprite--once';
       }
-      if (label) label.textContent = 'All 14 claims verified';
+      if (label) label.textContent = '14 of 14 sample claims supported';
+      observation.textContent = 'The sample check is complete. I’d still read the winter survey before connecting trade to road closures.';
       if (timeEl) timeEl.textContent = 'Last checked: Today, ' + currentTimeLabel();
       if (btn) {
         btn.disabled = false;
@@ -540,8 +543,8 @@
       if (claimsSub) claimsSub.textContent = '14 supported';
       if (citesSub) citesSub.textContent = '14 verified';
 
-      prependUpdate('Fact-check verified all 14 claims across 28 sources');
-      toast('Fact-check complete: 14 of 14 claims supported (0 remaining for review).', 'success');
+      prependUpdate('Demo check completed for 14 sample claims');
+      toast('Nara Quickquill · Sample check complete. All 14 example claims are marked supported.', 'success');
     }, 1350);
   }
 

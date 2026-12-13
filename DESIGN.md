@@ -11,6 +11,7 @@ Import the single-entry theme bundle and optional progressive behavior helpers b
 - [`src/theme/index.css`](src/theme/index.css) — single-import entry point that loads the three CSS layers in cascade order (`@layer ov.tokens, ov.base, ov.components, ov.layouts`).
   - [`src/theme/orchard-vale.css`](src/theme/orchard-vale.css) — WCAG AA verified design tokens, subtree-safe `.ov-theme` base, automatic light/dark surface context, focus, reduced motion, and print-safe rules.
   - [`src/theme/orchard-components.css`](src/theme/orchard-components.css) — reusable panels, ribbons, controls, dialogs, tabs, toasts, tables, chips, callouts, charts, and asset-backed craft utilities.
+  - [`src/theme/orchard-scenes.css`](src/theme/orchard-scenes.css) — scene composition, lantern light, and character notes in the components layer. [Build a scene](demo/asset-pattern-library.html#recipes).
   - [`src/theme/orchard-layouts.css`](src/theme/orchard-layouts.css) — responsive shells and layout recipes.
 - [`src/theme/orchard-vale.js`](src/theme/orchard-vale.js) — zero-dependency, `file://`-safe helpers (`window.OrchardVale`) for accessible tabs, native `<dialog>` focus restoration, clipboard copy, toasts, screen-reader announcements, and `.ov-demo-bar` navigation.
 

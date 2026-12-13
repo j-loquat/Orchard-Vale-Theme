@@ -4,6 +4,19 @@
   --ov-anchor-offset: 132px;
 }
 
+@media screen and (min-width: 821px) {
+  .research-page .ov-report-header {
+    grid-template-columns: minmax(0, 1fr) 25%;
+    background: linear-gradient(90deg, #0e2b1dfc, #143221f5 67%, #2d1e0f2b 94%),
+      url("../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-library-studyhall-wide-21x9.webp") right center / cover;
+  }
+  .research-page .ov-report-header__art {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 12px #ffd787a8) drop-shadow(0 6px 3px #180e0a);
+  }
+}
+
 .research-page .report-header-actions {
   display: flex;
   flex-wrap: wrap;

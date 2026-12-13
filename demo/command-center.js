@@ -71,7 +71,7 @@
       fourthValue: '0',
       summary: 'Quiet domed archive drafting architecture blueprints, API reference manuals, and rollout diagrams.',
       stations: [
-        { id: 'lib-hall', name: 'API Reference Hall', role: 'Doc Generation', x: 58, y: 54, marker: 'maps/controls/marker-shield-green.svg', status: 'Healthy', detail: 'Docu Deer updating REST and webhook contract guides.' },
+        { id: 'lib-hall', name: 'API Reference Hall', role: 'Doc Generation', x: 58, y: 54, marker: 'maps/controls/marker-shield-green.svg', status: 'Healthy', detail: 'REST and webhook contract guides are being updated.' },
         { id: 'lib-alcove', name: 'Spec Archives', role: 'RFC Ledger', x: 31, y: 35, marker: 'maps/controls/marker-pin-blue.svg', status: 'Ready', detail: '8 specifications indexed and cross-referenced.' },
         { id: 'lib-loom', name: 'Diagram Loom', role: 'Visual Maps', x: 70, y: 82, marker: 'maps/controls/marker-shield-green.svg', status: 'Healthy', detail: 'Sequence diagrams synced at 60% completion.' },
         { id: 'lib-cart', name: 'Changelog Cart', role: 'Release Notes', x: 23, y: 86, marker: 'maps/controls/marker-pin-purple.svg', status: 'Draft', detail: 'Drafting release notes for the next deployment.' }
@@ -121,7 +121,7 @@
       fourthValue: '6',
       summary: 'Central council coordinating active quest routing, priority escalation, and guild load balancing.',
       stations: [
-        { id: 'gh-council', name: 'Orchestrator Council', role: 'Routing Desk', x: 40, y: 80, marker: 'maps/controls/marker-shield-green.svg', status: 'Healthy', detail: 'Bramble Badger coordinating 6 active quests at 62% load.' },
+        { id: 'gh-council', name: 'Orchestrator Council', role: 'Routing Desk', x: 40, y: 80, marker: 'maps/controls/marker-shield-green.svg', status: 'Healthy', detail: 'The council coordinates quest routing and the duty roster.' },
         { id: 'gh-registry', name: 'Quest Registry', role: 'Priority Ledger', x: 64, y: 59, marker: 'maps/controls/marker-pin-blue.svg', status: '6 Active', detail: '2 High, 3 Medium, and 1 Low priority quests ranked.' },
         { id: 'gh-board', name: 'Dispatch Board', role: 'Guild Signals', x: 32, y: 35, marker: 'maps/controls/marker-pin-amber.svg', status: 'Synced', detail: 'Courier routes open to Forge, Watermill, and Stables.' },
         { id: 'gh-plaza', name: 'Triage Courtyard', role: 'Escalation Ring', x: 84, y: 44, marker: 'maps/controls/marker-shield-green.svg', status: 'Clear', detail: 'No unrouted escalations waiting on council review.' }
@@ -167,7 +167,7 @@
       summary: 'River-powered automation mill running continuous integration, integration test suites, and security scans.',
       stations: [
         { id: 'wm-sluice', name: 'CI Trigger Sluice', role: 'Build Intake', x: 41, y: 23, marker: 'maps/controls/marker-shield-green.svg', status: 'Active', detail: 'Pipeline #2145 passed all automated gate checks.' },
-        { id: 'wm-wheel', name: 'Test Runner Wheel', role: 'Integration Suite', x: 45, y: 62, marker: 'maps/controls/marker-pin-blue.svg', status: '5/5 Green', detail: 'Millie Mole running full integration suite.' },
+        { id: 'wm-wheel', name: 'Test Runner Wheel', role: 'Integration Suite', x: 45, y: 62, marker: 'maps/controls/marker-pin-blue.svg', status: '5/5 Green', detail: 'The full integration suite is running.' },
         { id: 'wm-scanner', name: 'Security Scanner', role: 'Static Analysis', x: 83, y: 33, marker: 'maps/controls/marker-shield-green.svg', status: '5/5 Clean', detail: 'Zero critical or high policy findings.' },
         { id: 'wm-outflow', name: 'Artifact Outflow', role: 'Staging Feed', x: 74, y: 79, marker: 'maps/controls/marker-pin-green.svg', status: 'Ready', detail: 'Signed build delivered to The Stables caravan.' }
       ]
@@ -193,7 +193,7 @@
       stations: [
         { id: 'st-caravan', name: 'Staging Caravan', role: 'Pre-Prod Fleet', x: 42, y: 68, marker: 'maps/controls/marker-shield-green.svg', status: '2/2 Live', detail: 'Staging deployment verified with zero regressions.' },
         { id: 'st-paddock', name: 'Courier Mounts', role: 'Canary Runners', x: 31, y: 36, marker: 'maps/controls/marker-pin-blue.svg', status: 'Saddled', detail: 'Canary health probes armed for production cutover.' },
-        { id: 'st-crates', name: 'Prod Release Crates', role: 'Production Gate', x: 70, y: 87, marker: 'maps/controls/marker-pin-amber.svg', status: 'Awaiting Go', detail: 'Stable Stan standing by for Run Deploy Prod.' },
+        { id: 'st-crates', name: 'Prod Release Crates', role: 'Production Gate', x: 70, y: 87, marker: 'maps/controls/marker-pin-amber.svg', status: 'Awaiting Go', detail: 'Production release crates are waiting for approval.' },
         { id: 'st-harness', name: 'Rollback Harness', role: 'Safety Net', x: 82, y: 61, marker: 'maps/controls/marker-shield-green.svg', status: 'Armed', detail: 'Instant snapshot rollback tested and ready.' }
       ]
     }
@@ -426,6 +426,7 @@
 
   function renderRoster() {
     if (!rosterListEl) return;
+    var focusedAgent = rosterListEl.contains(document.activeElement) ? document.activeElement.dataset.agentId : null;
     rosterListEl.textContent = '';
 
     var healthyCount = 0;
@@ -504,6 +505,7 @@
       btn.appendChild(body);
       li.appendChild(btn);
       rosterListEl.appendChild(li);
+      if (focusedAgent === agent.id) btn.focus({ preventScroll: true });
     });
 
     if (rosterSummaryEl) {
@@ -568,6 +570,9 @@
   }
 
   function renderMap() {
+    var focused = document.activeElement;
+    var restorePins = mapPinsEl && mapPinsEl.contains(focused);
+    var restoreShortcut = inspectorQuickEl && inspectorQuickEl.contains(focused);
     var isOverview = state.mapView === 'overview';
     var activeBuilding = BUILDINGS[state.activeBuildingId] || BUILDINGS.guildhall;
     var district = isOverview ? null : (BUILDINGS[state.mapView] || BUILDINGS.forge);
@@ -739,13 +744,38 @@
     }
 
     updateMapTransform();
+    // Both groups are rebuilt on selection. Follow the active place into its new view.
+    var nextFocus = restorePins ? mapPinsEl.querySelector('.is-active')
+      : restoreShortcut ? inspectorQuickEl.querySelector('[aria-pressed="true"]')
+      : focused === mapBackBtn && isOverview ? document.querySelector('[data-map-view="overview"]') : null;
+    if (nextFocus) nextFocus.focus({ preventScroll: true });
   }
 
   function renderInspector(building, station) {
     var stationed = agentsAtBuilding(building.id);
     var stationedNames = stationed.length
       ? stationed.map(function (a) { return a.name; }).join(', ')
-      : 'Rotating watch';
+      : building.agents ? 'Rotating watch' : 'Unstaffed';
+
+    var report = document.getElementById('station-report');
+    var lead = stationed.find(function (agent) { return agent.id === state.selectedAgentId; }) || stationed[0];
+    report.hidden = !lead;
+    if (lead) {
+      var reports = {
+        bramble: 'I’ve got the duty roster open. Choose a building to send someone there.',
+        pippa: 'I’m laying out the next rollout. Let’s check the dependencies first.',
+        'forge-fox': 'I’m fitting the payment service together, one piece at a time.',
+        'docu-deer': 'I’ve got the API reference open at the latest changes.',
+        millie: 'I’m running the integration tests. Keep an eye on the mill.',
+        stan: lead.task === 'Production rollout verified' ? 'The release is through. I’ve checked the last crate.' : 'I’m getting the release ready for the road.'
+      };
+      var line = lead.task === 'Dispatched to ' + building.name
+        ? 'I’ve arrived at ' + building.name + '. My workload is now ' + lead.load + '%.'
+        : reports[lead.id] || lead.task;
+      report.querySelector('img').src = ASSET_BASE + lead.avatar;
+      report.querySelector('strong').textContent = lead.name;
+      report.querySelector('span span').textContent = '“' + line + '”';
+    }
 
     if (inspectorRoleEl) {
       inspectorRoleEl.textContent = station ? building.name + ' \u00b7 ' + station.role : building.role;
@@ -1286,7 +1316,7 @@
       if (!agent || !b) return;
 
       var prevBuilding = BUILDINGS[agent.building];
-      if (prevBuilding && prevBuilding.id !== b.id && prevBuilding.agents > 1) {
+      if (prevBuilding && prevBuilding.id !== b.id && prevBuilding.agents > 0) {
         prevBuilding.agents -= 1;
       }
       if (agent.building !== b.id) {

@@ -11,6 +11,7 @@
     "./css": "./src/theme/index.css",
     "./tokens": "./src/theme/orchard-vale.css",
     "./components": "./src/theme/orchard-components.css",
+    "./scenes": "./src/theme/orchard-scenes.css",
     "./layouts": "./src/theme/orchard-layouts.css",
     "./js": "./src/theme/orchard-vale.js"
   },

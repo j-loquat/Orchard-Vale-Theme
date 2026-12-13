@@ -27,10 +27,17 @@
       95deg,
       rgba(15, 40, 24, 0.96) 0%,
       rgba(15, 40, 24, 0.92) 48%,
-      rgba(23, 56, 32, 0.72) 76%,
+      rgba(23, 56, 32, 0.24) 76%,
       rgba(23, 56, 32, 0.45) 100%
     ),
     url("../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-hearthside-mailroom-wide-21x9.webp") right center / cover no-repeat;
+}
+
+@media (max-width: 1080px) {
+  .hc-hero {
+    background: linear-gradient(#112b1add, #122e1dc9),
+      url("../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-hearthside-mailroom-wide-21x9.webp") center / cover;
+  }
 }
 
 .hc-hero__brand {

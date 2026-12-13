@@ -106,53 +106,6 @@
       <!-- ================================================================ -->
       <div class="cc-core-grid">
 
-        <!-- Left Rail: Quest Queue -->
-        <section class="ov-panel cc-quest-rail" id="quest-queue-panel" aria-labelledby="quest-queue-title">
-          <div class="ov-panel-title">
-            <span class="cc-panel-title-group">
-              <span class="ov-icon-badge ov-icon-badge--sm" aria-hidden="true">
-                <img src="../src/assets/orchard-vale/icons/icon-nav-tasks-32.svg" alt="" width="16" height="16" decoding="async">
-              </span>
-              <h2 id="quest-queue-title">Quest Queue</h2>
-            </span>
-            <button class="ov-button ov-button--brass ov-button--sm" type="button" data-ov-dialog-open="new-quest-dialog">+ New</button>
-          </div>
-
-          <div class="cc-filter-bar" role="group" aria-label="Filter quests by priority">
-            <button class="cc-filter-chip" type="button" data-quest-filter="all" aria-pressed="true">All</button>
-            <button class="cc-filter-chip" type="button" data-quest-filter="high" aria-pressed="false">High</button>
-            <button class="cc-filter-chip" type="button" data-quest-filter="medium" aria-pressed="false">Medium</button>
-            <button class="cc-filter-chip" type="button" data-quest-filter="low" aria-pressed="false">Low</button>
-          </div>
-
-          <ol class="cc-quest-list" id="quest-list" aria-label="Ranked quest list">
-            <!-- Hydrated & managed by command-center.js (with static fallback) -->
-            <li class="cc-quest-item">
-              <button class="cc-quest-btn" type="button" data-quest-id="q-1">
-                <span class="ov-priority__number">1</span>
-                <span class="cc-quest-body">
-                  <span class="cc-quest-top">
-                    <strong class="cc-quest-name">Implement Payment Service</strong>
-                    <span class="cc-quest-eta">ETA 2h 15m</span>
-                  </span>
-                  <span class="cc-quest-mid">
-                    <span class="ov-chip ov-chip--red">High</span>
-                    <span class="ov-meter cc-quest-meter" aria-hidden="true"><span style="width: 68%"></span></span>
-                    <span class="cc-quest-pct ov-mono">68%</span>
-                  </span>
-                  <span class="cc-quest-guild">Implementer Team &middot; Blacksmith Forge</span>
-                </span>
-              </button>
-            </li>
-          </ol>
-
-          <footer class="cc-rail-footer">
-            <span class="cc-rail-count" id="quest-count-label">6 Quests</span>
-            <button class="cc-rail-link" type="button" id="quest-clear-filter" hidden>Reset Filter</button>
-            <button class="cc-rail-link" type="button" data-ov-dialog-open="new-quest-dialog">Add Quest &rarr;</button>
-          </footer>
-        </section>
-
         <!-- Center Stage: Interactive Village Tableau & District Drill-Down -->
         <section class="ov-panel cc-tableau-panel" id="village-tableau" aria-labelledby="tableau-title">
           <div class="ov-panel-title cc-tableau-header">
@@ -271,6 +224,10 @@
 
               <p class="cc-inspector__summary" id="inspector-summary">Central council coordinating active quest routing, priority escalation, and guild load balancing.</p>
 
+              <p class="ov-dispatch" id="station-report" hidden>
+                <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-badger-orchestrator-neutral-512.webp" width="44" height="44" alt="" decoding="async" loading="lazy">
+                <span><strong></strong> <span></span></span>
+              </p>
               <div class="cc-inspector__actions">
                 <label class="ov-sr-only" for="dispatch-agent-select">Select guild agent to dispatch</label>
                 <select class="ov-select cc-dispatch-select" id="dispatch-agent-select">
@@ -289,6 +246,53 @@
               </div>
             </div>
           </div>
+        </section>
+
+        <!-- Left Rail: Quest Queue -->
+        <section class="ov-panel cc-quest-rail" id="quest-queue-panel" aria-labelledby="quest-queue-title">
+          <div class="ov-panel-title">
+            <span class="cc-panel-title-group">
+              <span class="ov-icon-badge ov-icon-badge--sm" aria-hidden="true">
+                <img src="../src/assets/orchard-vale/icons/icon-nav-tasks-32.svg" alt="" width="16" height="16" decoding="async" loading="lazy">
+              </span>
+              <h2 id="quest-queue-title">Quest Queue</h2>
+            </span>
+            <button class="ov-button ov-button--brass ov-button--sm" type="button" data-ov-dialog-open="new-quest-dialog">+ New</button>
+          </div>
+
+          <div class="cc-filter-bar" role="group" aria-label="Filter quests by priority">
+            <button class="cc-filter-chip" type="button" data-quest-filter="all" aria-pressed="true">All</button>
+            <button class="cc-filter-chip" type="button" data-quest-filter="high" aria-pressed="false">High</button>
+            <button class="cc-filter-chip" type="button" data-quest-filter="medium" aria-pressed="false">Medium</button>
+            <button class="cc-filter-chip" type="button" data-quest-filter="low" aria-pressed="false">Low</button>
+          </div>
+
+          <ol class="cc-quest-list" id="quest-list" aria-label="Ranked quest list">
+            <!-- Hydrated & managed by command-center.js (with static fallback) -->
+            <li class="cc-quest-item">
+              <button class="cc-quest-btn" type="button" data-quest-id="q-1">
+                <span class="ov-priority__number">1</span>
+                <span class="cc-quest-body">
+                  <span class="cc-quest-top">
+                    <strong class="cc-quest-name">Implement Payment Service</strong>
+                    <span class="cc-quest-eta">ETA 2h 15m</span>
+                  </span>
+                  <span class="cc-quest-mid">
+                    <span class="ov-chip ov-chip--red">High</span>
+                    <span class="ov-meter cc-quest-meter" aria-hidden="true"><span style="width: 68%"></span></span>
+                    <span class="cc-quest-pct ov-mono">68%</span>
+                  </span>
+                  <span class="cc-quest-guild">Implementer Team &middot; Blacksmith Forge</span>
+                </span>
+              </button>
+            </li>
+          </ol>
+
+          <footer class="cc-rail-footer">
+            <span class="cc-rail-count" id="quest-count-label">6 Quests</span>
+            <button class="cc-rail-link" type="button" id="quest-clear-filter" hidden>Reset Filter</button>
+            <button class="cc-rail-link" type="button" data-ov-dialog-open="new-quest-dialog">Add Quest &rarr;</button>
+          </footer>
         </section>
 
         <!-- Right Rail: Guild Roster -->

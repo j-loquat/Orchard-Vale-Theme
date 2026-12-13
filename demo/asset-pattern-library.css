@@ -3,6 +3,7 @@
 
 .workbench-shell {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--ov-space-3);
 }
 
@@ -381,6 +382,7 @@
 }
 
 .sprite-tile code {
+  overflow-wrap: anywhere;
   color: var(--ov-ink-muted);
   font-family: var(--ov-mono);
   font-size: 0.72rem;
@@ -628,3 +630,12 @@
     justify-content: flex-start;
   }
 }
+
+.scene-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  align-items: end;
+  gap: 12px;
+  font: bold var(--ov-text-sm)/1.4 var(--ov-ui);
+}
+.scene-options :is(.ov-field-group, .ov-input, .ov-select) { min-width: 0; }

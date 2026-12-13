@@ -1,0 +1,238 @@
+/* A painted view beside a readable signboard. The view owns its light,
+   so an embedded scene never changes the host page or another scene. */
+@layer ov.tokens, ov.base, ov.components, ov.layouts;
+
+@layer ov.components {
+  .ov-scene {
+    --ov-focus: var(--ov-focus-dark);
+    --ov-kicker: var(--ov-brass-light);
+    --ov-link: var(--ov-link-dark);
+    --ov-link-hover: var(--ov-link-dark-hover);
+    container: ov-scene / inline-size;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    min-width: 0;
+    color: var(--ov-paper);
+    background: linear-gradient(115deg, #133922aa, #081f19df), var(--ov-tex-signboard);
+    border: 2px solid var(--ov-wood-dark);
+    box-shadow: 0 0 0 1px #c39650, var(--ov-elev-2);
+  }
+
+  .ov-scene::after {
+    position: absolute;
+    content: "";
+    inset: 5px;
+    pointer-events: none;
+    border: 1px solid #f4ce7d99;
+    box-shadow: 0 0 0 5px #190f063b, inset 0 0 24px #150d0452;
+    background:
+      url("../assets/orchard-vale/ornaments/corner-brass-ivy-top-left.svg") left top,
+      url("../assets/orchard-vale/ornaments/corner-brass-ivy-top-right.svg") right top,
+      url("../assets/orchard-vale/ornaments/corner-brass-ivy-bottom-left.svg") left bottom,
+      url("../assets/orchard-vale/ornaments/corner-brass-ivy-bottom-right.svg") right bottom;
+    background-size: clamp(24px, 4cqi, 48px) auto;
+    background-repeat: no-repeat;
+  }
+
+  .ov-scene__copy {
+    position: relative;
+    align-self: center;
+    width: 49%;
+    padding: clamp(30px, 3.5cqi, 60px);
+    padding-right: 0;
+    text-shadow: 0 2px 3px #0c1b13;
+    overflow-wrap: anywhere;
+  }
+
+  .ov-scene__copy :where(h1, h2, h3) { color: var(--ov-paper); margin-bottom: 12px; }
+  .ov-scene__copy :where(h1, h2) { font-size: clamp(1.875rem, 4cqi, 3.75rem); }
+  .ov-scene__copy :last-child { margin-bottom: 0; }
+  .ov-scene__copy .ov-button { text-shadow: none; }
+
+  .ov-scene__view {
+    position: absolute;
+    inset: 0 0 0 38%;
+    overflow: hidden;
+    background: var(--ov-forest-black);
+    mask-image: linear-gradient(to right, transparent, #0002 16%, black 42%);
+  }
+
+  .ov-scene__landscape {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--ov-horizon, 55% 56%);
+    filter: saturate(1.28);
+    transition: filter 700ms;
+  }
+
+  .ov-scene__view::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, #ffeaac73, transparent 48%),
+      linear-gradient(0deg, #281601b5, transparent 22%);
+  }
+
+  .ov-scene__figure {
+    position: absolute;
+    z-index: 2;
+    bottom: -11%;
+    left: var(--ov-perch, 60%);
+    translate: -50% 0;
+    width: 95%;
+    height: 121%;
+    object-fit: contain;
+    object-position: center 57%;
+    filter: drop-shadow(0 2px 2px #ffdf997a) drop-shadow(3px 7px 6px #1a0b00a8);
+  }
+
+  .ov-scene__lamp {
+    position: absolute;
+    z-index: 3;
+    top: 18px;
+    right: clamp(24px, 3.5cqi, 52px);
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 13px 0 4px;
+    cursor: pointer;
+    background: #10291bf5;
+    color: var(--ov-paper);
+    font: 700 var(--ov-text-sm)/1 var(--ov-ui);
+    border: 1px solid var(--ov-brass-light);
+    border-radius: var(--ov-radius-pill);
+    box-shadow: 0 2px 6px #150b04a8;
+  }
+  .ov-scene__lamp:is(:hover, :focus-visible, [aria-pressed="true"]) {
+    background: #613513;
+    color: #fff4bd;
+    box-shadow: 0 0 15px #ffca55a6, inset 0 0 8px #e7a43588;
+  }
+  .ov-scene__lamp::before {
+    content: "";
+    width: 32px;
+    height: 36px;
+    background: url("../assets/orchard-vale/motion/static/motion-lantern-flicker-static.png") center / 40px no-repeat;
+  }
+
+  .ov-scene[data-ov-light="lantern"] .ov-scene__landscape {
+    filter: grayscale(.6) brightness(.54) sepia(.45) hue-rotate(157deg) saturate(1.8);
+  }
+  .ov-scene[data-ov-light="lantern"] .ov-scene__view::before {
+    background: radial-gradient(ellipse at 60% 67%, #ffb83dcc, #ed8a202e 33%, transparent 55%),
+      linear-gradient(#0a193e69, #0718272b 60%, #130d0a99);
+  }
+  .ov-scene[data-ov-light="lantern"] .ov-scene__figure {
+    filter: drop-shadow(0 0 3px #ffd486) drop-shadow(0 0 22px #ffab3266);
+  }
+
+  /* A brief pool of light follows a tap on the painted part of a scene. */
+  .ov-scene__glow {
+    position: absolute;
+    z-index: 4;
+    width: 140px;
+    height: 140px;
+    translate: -50% -50%;
+    background: radial-gradient(circle, #fffbd9 1%, #ffd363aa 3%, #ffb13b52 19%, transparent 68%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    animation: ov-glow 1200ms ease-out both;
+  }
+  .ov-scene__glow::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    box-shadow: -32px -12px 1px #fff5bd, 23px 14px 2px #ffe77e, 5px -31px 1px white,
+      32px -18px 1px #fff7ab, -9px 27px 2px white, -16px 12px 1px #ffdc64;
+  }
+  @keyframes ov-glow {
+    from { scale: .2; opacity: 0; }
+    22% { opacity: 1; }
+    to { scale: 1.6; transform: translateY(-18px); opacity: 0; }
+  }
+
+  /* Short sweeps of pollen and fireflies, then a still illustration. */
+  .ov-scene__view::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    background:
+      radial-gradient(circle at 31% 29%, #fffbc2 1px, #ffda6380 2px, transparent 6px),
+      radial-gradient(circle at 46% 52%, #ffffd0 1px, #ffbd4a88 3px, transparent 8px),
+      radial-gradient(circle at 92% 39%, #ffffbe 1px, #ffda6399 2px, transparent 5px),
+      radial-gradient(circle at 81% 78%, #fffbc2 1px, #ffda6380 3px, transparent 9px),
+      radial-gradient(circle at 39% 82%, #ffffbe 1px, #ffcb6377 2px, transparent 6px),
+      radial-gradient(circle at 72% 15%, #fffbc2 1px, #ffda6399 2px, transparent 5px);
+    pointer-events: none;
+    opacity: .65;
+  }
+  .ov-scene[data-ov-light="lantern"] .ov-scene__view::after {
+    opacity: 1;
+    filter: drop-shadow(12px -18px 1px #ffeb78) drop-shadow(-12px 24px 3px #ffac24);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ov-scene__view { cursor: pointer; }
+    .ov-scene__view::after { animation: ov-pollen 4.5s ease-out; }
+    .ov-scene[data-ov-light="lantern"] .ov-scene__view::after { animation: ov-fireflies 4.8s ease-out; }
+    .ov-scene__figure { animation: ov-arrive 440ms var(--ov-ease-out); }
+    .ov-scene__lamp:hover::before { animation: ov-lamp-swing 650ms ease-out; transform-origin: center 15%; }
+    @keyframes ov-pollen {
+      from { transform: translate(-4%, 14%); opacity: 0; }
+      40% { opacity: 1; }
+    }
+    @keyframes ov-fireflies {
+      from { transform: translate(4%, 18%); opacity: .2; }
+      40% { transform: translate(-2%, 7%); opacity: 1; }
+      72% { opacity: .55; }
+    }
+    @keyframes ov-arrive { from { transform: translateY(10px); opacity: .2; } }
+    @keyframes ov-lamp-swing { 25% { rotate: 12deg; } 65% { rotate: -6deg; } }
+  }
+
+  @container ov-scene (max-width: 720px) {
+    .ov-scene__view {
+      position: relative;
+      inset: auto;
+      height: clamp(195px, 55cqi, 300px);
+      mask-image: linear-gradient(black 87%, transparent);
+    }
+    .ov-scene__copy { width: 100%; padding: 8px 24px 30px; }
+    .ov-scene__figure { left: 46%; }
+    .ov-scene__lamp { top: 16px; right: 22px; width: 44px; height: 44px; font-size: 0; padding: 0 5px; }
+    .ov-scene__lamp[aria-pressed="true"] { border: 2px solid #fff1a8; background: #945913; }
+  }
+
+  /* Inline counterpart for live notes in dense panels. */
+  .ov-dispatch {
+    display: flex;
+    align-items: center;
+    gap: var(--ov-space-3);
+    padding: 10px 12px;
+    margin: 0;
+    color: var(--ov-ink);
+    background: linear-gradient(105deg, #ffe8ae80, #fff8e4cb), var(--ov-tex-parchment-aged);
+    border-left: 3px solid var(--ov-brass-dark);
+    box-shadow: inset 0 0 0 1px #8a5e2740;
+    font: italic 1rem/1.4 var(--ov-body);
+    overflow-wrap: anywhere;
+  }
+  .ov-dispatch .ov-avatar { flex: none; }
+  .ov-dispatch strong { color: var(--ov-forest); font: bold var(--ov-text-sm)/1.4 var(--ov-ui); }
+
+  @media print {
+    .ov-scene__view, .ov-scene__lamp, .ov-scene::after { display: none; }
+    .ov-scene, .ov-dispatch { color: #111; background: white; border: none; box-shadow: none; }
+    .ov-scene__copy { width: 100%; padding: 0; text-shadow: none; }
+  }
+}

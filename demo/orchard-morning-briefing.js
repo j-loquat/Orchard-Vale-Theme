@@ -44,11 +44,19 @@
       }
 
       var allDone = total > 0 && done === total;
+      var note = document.getElementById('planner-line');
+      if (note) {
+        note.textContent = allDone ? '“All clear. I’ll put the kettle on.”'
+          : !checkboxes[0].checked ? '“I’d send the outline first. The workshop guests are waiting.”'
+          : remaining === 1 ? '“One last item. Let’s leave a little daylight at the end of the list.”'
+          : '“That’s the outline away. Shall we save a quiet hour for the notes?”';
+      }
       focusList.hidden = allDone;
       if (completeState) {
         completeState.hidden = !allDone;
       }
 
+      if (allDone && announceCompletion && resetBtn) resetBtn.focus({ preventScroll: true });
       if (allDone && announceCompletion && window.OrchardVale && typeof window.OrchardVale.toast === 'function') {
         window.OrchardVale.toast('All morning priorities complete!', 'success');
       }

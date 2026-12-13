@@ -617,6 +617,29 @@
       var target = event.target;
       if (!target || typeof target.closest !== 'function') return;
 
+      var view = target.closest('.ov-scene__view');
+      if (view && event.detail && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var bounds = view.getBoundingClientRect();
+        var glow = document.createElement('span');
+        glow.className = 'ov-scene__glow';
+        glow.style.left = (event.clientX - bounds.left) + 'px';
+        glow.style.top = (event.clientY - bounds.top) + 'px';
+        glow.addEventListener('animationend', function () { glow.remove(); }, { once: true });
+        var previous = view.querySelector('.ov-scene__glow');
+        if (previous) previous.remove();
+        view.appendChild(glow);
+      }
+
+      var lamp = target.closest('[data-ov-lantern]');
+      if (lamp) {
+        var scene = lamp.closest('.ov-scene');
+        if (!scene) return;
+        var lit = scene.dataset.ovLight !== 'lantern';
+        scene.dataset.ovLight = lit ? 'lantern' : 'day';
+        lamp.setAttribute('aria-pressed', String(lit));
+        return;
+      }
+
       var openTrigger = target.closest('[data-ov-dialog-open]');
       if (openTrigger) {
         event.preventDefault();
@@ -671,6 +694,11 @@
     if (typeof document === 'undefined') return;
     var scope = root || document;
     bindGlobalListeners();
+
+    scope.querySelectorAll('.ov-scene [data-ov-lantern]').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.closest('.ov-scene').dataset.ovLight === 'lantern'));
+      button.hidden = false;
+    });
 
     var tabGroups = scope.querySelectorAll('[data-ov-tabs]');
     for (var i = 0; i < tabGroups.length; i++) {

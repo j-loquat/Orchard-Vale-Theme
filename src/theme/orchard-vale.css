@@ -124,7 +124,7 @@
     --ov-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
     --ov-ease-in-out: cubic-bezier(0.45, 0, 0.25, 1);
 
-    /* Texture core (~400 KB WebP total). Paths resolve relative to src/theme/. */
+    /* Texture core. Paths resolve relative to src/theme/. */
     --ov-tex-parchment: url("../assets/orchard-vale/textures/texture-parchment-seamless-1024.webp");
     --ov-tex-parchment-aged: url("../assets/orchard-vale/textures/texture-parchment-aged-soft-1024.webp");
     --ov-tex-wood-dark: url("../assets/orchard-vale/textures/texture-wood-dark-carved-1024.webp");
@@ -164,7 +164,7 @@
   .ov-theme.ov-theme--canvas {
     margin: 0;
     background:
-      linear-gradient(rgba(16, 38, 24, 0.9), rgba(16, 38, 24, 0.96)),
+      radial-gradient(ellipse at 45% 0, #335734ad, #091c16d9 85vh),
       var(--ov-tex-wood-dark);
     background-color: var(--ov-forest-black);
     background-size: auto, 540px 540px;

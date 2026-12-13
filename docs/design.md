@@ -16,6 +16,7 @@ Use the shipped files as the implementation reference.
 - [`src/theme/index.css`](../src/theme/index.css) — single-import entry point that loads all CSS layers in cascade order.
   - [`src/theme/orchard-vale.css`](../src/theme/orchard-vale.css) — `@layer ov.tokens` and `@layer ov.base` (WCAG AA verified tokens, subtree-safe `.ov-theme`, automatic surface context, focus, reduced motion, and print-safe rules).
   - [`src/theme/orchard-components.css`](../src/theme/orchard-components.css) — `@layer ov.components` (reusable panels, ribbons, controls, dialogs, tabs, toasts, cards, tables, charts, and asset-backed craft utilities).
+  - [`src/theme/orchard-scenes.css`](../src/theme/orchard-scenes.css) — illustrated scenes and character notes in `ov.components`.
   - [`src/theme/orchard-layouts.css`](../src/theme/orchard-layouts.css) — `@layer ov.layouts` (responsive shells and layout recipes).
 - [`src/theme/orchard-vale.js`](../src/theme/orchard-vale.js) — zero-dependency, `file://`-safe progressive helpers (`window.OrchardVale`).
 - [Setup guide](../starter/index.html) — copy-ready HTML and steps for using Orchard Vale in a new or existing page.
@@ -187,7 +188,7 @@ Light surfaces (`.ov-panel`, `.ov-card`, `.ov-dialog`, `.ov-callout`, `.ov-empty
 - **Spacing & radii:** 4px grid (`--ov-space-1` through `--ov-space-8`, `4px` to `48px`); low-radius corners (`--ov-radius-sm: 3px`, `--ov-radius-md: 6px`, `--ov-radius-lg: 10px`, `--ov-radius-pill: 999px`).
 - **Elevations & z-index:** `--ov-elev-1`, `--ov-elev-2`, `--ov-elev-3`, `--ov-elev-modal`, `--ov-inset-brass`; z-index scale from `--ov-z-base: 1` to `--ov-z-skip: 1200`.
 - **Motion:** `--ov-dur-fast: 120ms`, `--ov-dur-base: 200ms`, `--ov-dur-slow: 320ms`, `--ov-dur-sprite: 900ms`, `--ov-ease-out`, `--ov-ease-in-out`.
-- **WebP Texture Core (~400 KB total):** `--ov-tex-parchment`, `--ov-tex-parchment-aged`, `--ov-tex-wood-dark`, `--ov-tex-walnut`, `--ov-tex-signboard`, `--ov-tex-brass`, `--ov-tex-watercolor`, plus `--ov-tex-speckle` (transparent PNG ink overlay).
+- **Texture assets** `--ov-tex-parchment`, `--ov-tex-parchment-aged`, `--ov-tex-wood-dark`, `--ov-tex-walnut`, `--ov-tex-signboard`, `--ov-tex-brass`, `--ov-tex-watercolor`, plus `--ov-tex-speckle` (transparent PNG ink overlay).
 
 ## Component And Craft Utility Grammar
 
@@ -216,6 +217,16 @@ Use the shipped classes in [`src/theme/orchard-components.css`](../src/theme/orc
 | Buttons & forms | Green, brass, paper, danger buttons and crafted inputs | `.ov-button` (`--brass`, `--paper`, `--danger`, `--sm`), `.ov-icon-button`, `.ov-input`, `.ov-select`, `.ov-textarea`, `.ov-check`, `.ov-fieldset` |
 | Briefing & research | Priorities, events, day groups, evidence callouts, sources | `.ov-priority`, `.ov-event`, `.ov-time`, `.ov-day-group`, `.ov-callout` (`--confirmed`, `--inferred`, `--watch`, `--warning`), `.ov-source-row`, `.ov-source-list`, `.ov-details` |
 | Feedback & hints | Toast stack, tooltips, keyboard keycaps | `.ov-toast-region`, `.ov-toast`, `.ov-tooltip`, `.ov-kbd` |
+
+## Illustrated scenes and character notes
+
+Try the [scene builder](../demo/asset-pattern-library.html#recipes) or copy the [starter example](../starter/index.html#scene-example). The builder exports a section for a page beside `src/`. Keep both theme imports and the `ov-theme` wrapper.
+
+- Put a decorative landscape and one transparent character in `.ov-scene__view` with `aria-hidden="true"`. Use `.ov-scene__landscape` and `.ov-scene__figure` on the two images. Adjust the crop with `--ov-horizon` and the character’s horizontal position with `--ov-perch` on the scene.
+- Put headings, dialogue, and actions in a sibling `.ov-scene__copy`. At container widths up to 720px, the illustration moves above the copy. Keep names and other meaningful details in the text. The illustration drops out of print.
+- A hidden `button.ov-scene__lamp[data-ov-lantern]` becomes available when the script loads. Use `data-ov-light="lantern"` on `.ov-scene` to start at dusk. Each switch affects only its nearest scene. Entrance and firefly effects settle within five seconds. Reduced motion keeps both lighting choices and skips the animation and tap effects.
+- In a busy panel, use `.ov-dispatch` with an optional `.ov-avatar` and a text span. Give the helper one observation based on the current task or data. Keep status and primary controls usable without the note. The [Command Center](../demo/command-center.html) and [Guildhall](../demo/guildhall-project-board.html) demonstrate both versions.
+
 
 ## Multi-App Design Cues And Layout Recipes
 

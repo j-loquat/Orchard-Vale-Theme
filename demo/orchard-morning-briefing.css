@@ -15,6 +15,15 @@
   border-radius: var(--ov-radius-pill);
 }
 
+.briefing-page .planner-note { margin-bottom: 12px; }
+
+@media screen and (min-width: 900px) {
+  .briefing-page .ov-header__identity {
+    background: linear-gradient(90deg, #0a281cee, #11331deb 63%, #23321933),
+      url("../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-countryside-route-map-wide-21x9.webp") center 60% / cover;
+  }
+}
+
 /* Interactive checkable priorities */
 .briefing-page .focus-item__content {
   min-width: 0;

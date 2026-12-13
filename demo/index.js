@@ -14,6 +14,28 @@
   };
 
   function initShowcaseHub() {
+    var roster = document.querySelector('.tour-roster');
+    var scene = document.querySelector('.hub-tour');
+    function showStop() {
+      var guide = roster.querySelector(':checked').dataset;
+      var figure = scene.querySelector('.ov-scene__figure');
+      var landscape = scene.querySelector('.ov-scene__landscape');
+      var link = document.getElementById('tour-link');
+      if (figure.getAttribute('src') !== guide.figure) {
+        var next = figure.cloneNode();
+        next.src = guide.figure;
+        figure.replaceWith(next);
+        landscape.src = guide.landscape;
+      }
+      document.getElementById('tour-line').textContent = '“' + guide.line + '”';
+      document.getElementById('tour-guide').textContent = '— ' + guide.guide;
+      link.href = guide.destination;
+      link.textContent = guide.action + ' →';
+    }
+    roster.hidden = false;
+    roster.addEventListener('change', showStop);
+    showStop();
+
     var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-chip[data-filter]'));
     var items = Array.prototype.slice.call(document.querySelectorAll('[data-showcase-item]'));
     var demoGrid = document.getElementById('demo-grid');

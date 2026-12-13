@@ -4,6 +4,11 @@ All notable changes to Orchard Vale are recorded here. The project follows seman
 
 ## Unreleased
 
+- Added illustrated scenes with independent lantern switches, reduced-motion support, a six-guide tour, and an interactive stage for all ten woodland helpers.
+- Added a scene builder to Component Examples and a copy-ready scene to the setup guide.
+- Brought out the grain of the wood and parchment, added character responses to demo actions, and refreshed the screenshots and standalone report kit.
+- Fixed keyboard focus in the map, task drawer, and gallery, brass navigation button contrast, one-shot sprite endings, and displayed character image dimensions.
+
 - Refreshed the Village Overview and all six Command Center district maps with daylight artwork and aligned the live markers with their landmarks.
 - Refreshed the countryside route map in the same daylight style with 12 blank waypoint sockets.
 - Kept Asset Pattern Library thumbnails within their preview frames across family tabs and search results.

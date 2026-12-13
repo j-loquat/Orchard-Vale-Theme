@@ -504,6 +504,7 @@
 .detail-hero__tags { display: flex; flex-wrap: wrap; gap: 5px; }
 
 .detail-hero__helper {
+  background: radial-gradient(ellipse, #fff8dd, #e4b76570 52%, transparent 70%);
   width: 86px;
   height: 86px;
   object-fit: contain;

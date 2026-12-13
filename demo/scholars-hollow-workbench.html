@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Orchard Vale research report workbench demo with editable prose, interactive evidence search, accurate SVG road-condition donut, live fact-checking, and formatted export preview.">
+  <meta name="description" content="Orchard Vale research report workbench demo with editable prose, interactive evidence search, accurate SVG road-condition donut, a simulated fact-check, and formatted export preview.">
   <meta name="theme-color" content="#173820">
   <title>Scholar's Hollow Research Report Workbench</title>
   <link rel="stylesheet" href="../src/theme/index.css">
@@ -342,7 +342,7 @@
           <h2 class="ov-panel-title rail-title">Analyst Notes</h2>
           <div class="notes-body">
             <div>
-              <p>Consider adding seasonal path impassability data from Winter 2024 surveys. Correlates with trade dips.</p>
+              <p id="analyst-observation">I’d compare the winter road closures with the trade figures. Do the dips fall in the same weeks?</p>
               <span class="ov-muted notes-meta">Nara Quickquill &middot; 9:15 AM</span>
             </div>
             <img class="ov-avatar ov-avatar--lg" src="../src/assets/orchard-vale/characters/avatars/avatar-rabbit-planner-attentive-512.webp" alt="Nara Quickquill, rabbit research analyst" width="60" height="60" decoding="async" loading="lazy">
@@ -350,7 +350,7 @@
         </section>
 
         <section class="ov-panel rail-panel fact-panel">
-          <h2 class="ov-panel-title rail-title">Fact-Check Status</h2>
+          <h2 class="ov-panel-title rail-title">Fact-Check Demo</h2>
           <div class="fact-status-row">
             <span class="ov-sprite ov-sprite--sm ov-sprite--shield ov-sprite--paused" id="fact-check-sprite" aria-hidden="true"></span>
             <div>

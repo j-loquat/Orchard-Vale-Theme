@@ -1,6 +1,6 @@
 # Orchard Vale Theme Kit
 
-Welcome to Orchard Vale!!
+[Choose a woodland guide](demo/index.html), switch on the lantern, or [build your own scene](demo/asset-pattern-library.html#recipes).
 
 Orchard Vale is a richly illustrated storybook-village UI theme for HTML front-ends. It blends practical SaaS/product interface patterns with parchment panels, carved wood frames, dark forest-green headers, brass trim, heraldry, illustrated maps, guild-like dashboards, and a cast of woodland helpers.
 
@@ -12,6 +12,8 @@ The goal is not to make a generic fantasy skin. The goal is to make serious inte
 
 ## Highlights
 
+- **Illustrated scenes** pair one of 10 woodland helpers with any of 20 backdrops. The [scene builder](demo/asset-pattern-library.html#recipes) previews daylight and lantern light, then copies the HTML for your project.
+- **Characters at work** report from the map, suggest the next task, tally the monthly budget, and carry the mail. Open the [Character Registry](demo/character-gallery.html) to meet each helper and inspect the artwork.
 - **Single-import theme architecture** import [src/theme/index.css](src/theme/index.css) and zero-dependency [src/theme/orchard-vale.js](src/theme/orchard-vale.js) (`window.OrchardVale`) with no build step required.
 - **Cascade-layered and subtree-safe**: tokens, base styles, components, and layouts live in `@layer ov.tokens, ov.base, ov.components, ov.layouts` scoped under `.ov-theme`, so app CSS overrides cleanly without specificity battles.
 - **WCAG AA contrast and craft utilities**: verified across 44 foreground/background pairs, with asset-backed framing (`.ov-panel--ornate`, `.ov-divider`, `.ov-icon-badge`, `.ov-chart-frame`, `.ov-empty-state`, `.ov-sprite--*`), accessible dialogs, tabs, toasts, print-safe rules, and reduced-motion support.
@@ -21,7 +23,7 @@ The goal is not to make a generic fantasy skin. The goal is to make serious inte
 
 ## Demo Tour
 
-Start with the [live demo directory](https://j-loquat.github.io/Orchard-Vale-Theme/). It explains every demo and links to each page.
+Start with the [live demo directory](https://j-loquat.github.io/Orchard-Vale-Theme/). Choose a guide for a six-stop tour or filter the directory by the kind of page you want to build.
 
 | Demo source | Purpose | Live page |
 | --- | --- | --- |
@@ -34,7 +36,7 @@ Start with the [live demo directory](https://j-loquat.github.io/Orchard-Vale-The
 | [Guildhall Project Board](demo/guildhall-project-board.html) | A flagship 3-column interactive Kanban board (consolidating the former Guildhall Planner) with filters, card movement, task details, milestones, and activity feed. | [Open live](https://j-loquat.github.io/Orchard-Vale-Theme/demo/guildhall-project-board.html) |
 | [Scholar's Hollow Workbench](demo/scholars-hollow-workbench.html) | A research-and-writing workbench with interactive document editing, evidence cards, citations, fact-check controls, inline charts, and export actions. | [Open live](https://j-loquat.github.io/Orchard-Vale-Theme/demo/scholars-hollow-workbench.html) |
 | [Prosperity Grove Ledger](demo/prosperity-grove-ledger.html) | A finance and household-ledger dashboard with real multi-month math, live SVG income/expense and donut charts, goals, bills, and add-record dialog. | [Open live](https://j-loquat.github.io/Orchard-Vale-Theme/demo/prosperity-grove-ledger.html) |
-| [Character Registry](demo/character-gallery.html) | A large-format interactive gallery of every final full-body character and matching avatar. | [Open live](https://j-loquat.github.io/Orchard-Vale-Theme/demo/character-gallery.html) |
+| [Character Registry](demo/character-gallery.html) | Meet ten helpers in their own settings and inspect their full-body illustrations and matching avatars. | [Open live](https://j-loquat.github.io/Orchard-Vale-Theme/demo/character-gallery.html) |
 | [Asset Pattern Library](demo/asset-pattern-library.html) | A Developer Specimen Workbench exposing all 301 non-character assets with live search, copyable snippets, live motion playback, and composed UI recipes. | [Open live](https://j-loquat.github.io/Orchard-Vale-Theme/demo/asset-pattern-library.html) |
 | [Setup Guide](starter/index.html) | Three steps to create a themed HTML page, with copy-ready starter HTML, instructions for existing apps, and a request for coding assistants. | [Open live](https://j-loquat.github.io/Orchard-Vale-Theme/starter/index.html) |
 
@@ -180,6 +182,7 @@ src/
     index.css                           Single-import theme entry point.
     orchard-vale.css                    Tokens, base surfaces, surface context, focus, motion, print.
     orchard-components.css              Reusable UI components and asset-backed craft utilities.
+    orchard-scenes.css                  Illustrated scenes, lantern light, and steward notes.
     orchard-layouts.css                 Responsive shells and layout recipes.
     orchard-vale.js                     Zero-dependency progressive helpers (window.OrchardVale).
 demo/

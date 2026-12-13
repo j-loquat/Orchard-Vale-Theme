@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Visual showcase hub for the Orchard Vale storybook-village HTML theme demos, flagship apps, content templates, specimen workbench, character registry, and starter kit.">
   <meta name="theme-color" content="#173820">
-  <title>Orchard Vale Showcase Hub</title>
+  <title>Orchard Vale · Theme Directory</title>
   <link rel="stylesheet" href="../src/theme/index.css">
   <link rel="stylesheet" href="index.css">
   <script src="../src/theme/orchard-vale.js" defer></script>
@@ -16,111 +16,89 @@
 
   <div class="ov-page">
     <main class="ov-shell ov-frame hub-shell" id="main-content">
-      <header class="ov-header">
-        <section class="ov-title-banner ov-header__identity" aria-labelledby="page-title">
-          <img
-            src="../src/assets/orchard-vale/heraldry/crest-orchard-tree-fullcolor-512.webp"
-            alt="Orchard Vale tree crest"
-            width="96"
-            height="96"
-            decoding="async">
-          <div>
-            <p class="ov-kicker">Showcase Hub</p>
-            <h1 id="page-title">Orchard Vale Theme Demos</h1>
-            <p class="hub-subtitle">Explore Orchard Vale in apps, editorial pages, and asset galleries, or follow the setup guide to use the theme in your own project.</p>
-          </div>
-        </section>
-
-        <section class="ov-panel ov-header__stats" aria-label="Theme kit summary">
-          <article class="ov-panel ov-stat">
-            <strong>11</strong>
-            <span>Live showcase pages</span>
-          </article>
-          <article class="ov-panel ov-stat">
-            <strong>321</strong>
-            <span>Illustrated assets</span>
-          </article>
-          <a class="ov-panel ov-stat hub-start-link" href="../starter/index.html">
-            <strong>Start a page</strong>
-            <span>Setup guide</span>
-          </a>
-        </section>
+      <header class="hub-mast">
+        <a class="hub-brand" href="#directory-title">
+          <img src="../src/assets/orchard-vale/heraldry/crest-orchard-tree-fullcolor-512.webp" alt="" width="52" height="52" decoding="async">
+          Theme directory
+        </a>
+        <span>11 demos &middot; 321 assets &middot; 10 characters</span>
+        <a class="ov-button ov-button--brass" href="../starter/index.html">Setup guide &rarr;</a>
       </header>
 
-      <section class="ov-panel ov-panel--ornate tour-panel" aria-labelledby="tour-title">
-        <h2 class="ov-panel-title" id="tour-title">Recommended Tour &mdash; From Tone to Production Vocabulary</h2>
-        <div class="ov-panel__body">
-          <p class="tour-intro">Follow these six stops in order to see how Orchard Vale scales from warm editorial reading up to dense dashboards and reusable developer specimens.</p>
-          <ol class="tour-grid">
-            <li>
-              <a class="tour-step" href="friendly-town.html">
-                <span class="tour-step__badge">01</span>
-                <img src="../src/assets/orchard-vale/motifs/research/motif-research-books-96.svg" alt="" width="44" height="44" decoding="async" loading="lazy">
-                <span class="tour-step__text">
-                  <strong>Friendly Town</strong>
-                  <span>Feel the tone &amp; parchment rhythm</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="tour-step" href="orchard-morning-briefing.html">
-                <span class="tour-step__badge">02</span>
-                <img src="../src/assets/orchard-vale/motifs/productivity/motif-productivity-calendar-tile-96.svg" alt="" width="44" height="44" decoding="async" loading="lazy">
-                <span class="tour-step__text">
-                  <strong>Morning Briefing</strong>
-                  <span>Scan mixed daily signals &amp; triage</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="tour-step" href="orchard-research-report.html">
-                <span class="tour-step__badge">03</span>
-                <img src="../src/assets/orchard-vale/motifs/research/motif-research-quill-96.svg" alt="" width="44" height="44" decoding="async" loading="lazy">
-                <span class="tour-step__text">
-                  <strong>Scholar's Field Report</strong>
-                  <span>Read sourced analysis &amp; tables</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="tour-step" href="prosperity-grove-ledger.html">
-                <span class="tour-step__badge">04</span>
-                <img src="../src/assets/orchard-vale/motifs/finance/motif-finance-budget-ledger-96.svg" alt="" width="44" height="44" decoding="async" loading="lazy">
-                <span class="tour-step__text">
-                  <strong>Prosperity Grove Ledger</strong>
-                  <span>Inspect charts, meters &amp; dialogs</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="tour-step" href="command-center.html">
-                <span class="tour-step__badge">05</span>
-                <img src="../src/assets/orchard-vale/motifs/operations/motif-operations-route-marker-96.svg" alt="" width="44" height="44" decoding="async" loading="lazy">
-                <span class="tour-step__text">
-                  <strong>Command Center</strong>
-                  <span>Push dense operations complexity</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="tour-step" href="asset-pattern-library.html">
-                <span class="tour-step__badge">06</span>
-                <img src="../src/assets/orchard-vale/motifs/project/motif-project-work-board-96.svg" alt="" width="44" height="44" decoding="async" loading="lazy">
-                <span class="tour-step__text">
-                  <strong>Asset Pattern Library</strong>
-                  <span>Browse assets and component examples</span>
-                </span>
-              </a>
-            </li>
-          </ol>
+      <section class="ov-scene hub-tour" aria-labelledby="page-title">
+        <div class="ov-scene__view" aria-hidden="true">
+          <img class="ov-scene__landscape" src="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-orchard-vale-village-wide-21x9.webp" width="2560" height="1080" fetchpriority="high" alt="" decoding="async" loading="eager">
+          <img class="ov-scene__figure" src="../src/assets/orchard-vale/characters/fullbody/character-otter-success-standing-1024.webp" width="768" height="768" fetchpriority="high" alt="" decoding="async" loading="eager">
+        </div>
+        <button class="ov-scene__lamp" type="button" data-ov-lantern hidden>Lantern light</button>
+        <div class="ov-scene__copy">
+          <p class="ov-kicker">The storybook theme kit</p>
+          <h1 id="page-title">Orchard Vale</h1>
+          <hr class="ov-divider" aria-hidden="true">
+          <div aria-live="polite" aria-atomic="true">
+            <blockquote id="tour-line">“Take the path by the mill. The baker keeps a chair by the door for anyone with a story.”</blockquote>
+            <p class="tour-byline" id="tour-guide">— Marrow Fen</p>
+          </div>
+          <a class="ov-button ov-button--brass" id="tour-link" href="friendly-town.html">Walk into town &rarr;</a>
+          <a class="tour-cast-link" href="character-gallery.html">Meet the cast</a>
         </div>
       </section>
 
-      <hr class="ov-divider" aria-hidden="true">
+      <fieldset class="tour-roster" hidden>
+        <legend>Choose your guide</legend>
+        <label>
+          <input type="radio" name="tour" value="otter" checked
+            data-figure="../src/assets/orchard-vale/characters/fullbody/character-otter-success-standing-1024.webp"
+            data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-orchard-vale-village-wide-21x9.webp"
+            data-line="Take the path by the mill. The baker keeps a chair by the door for anyone with a story." data-guide="Marrow Fen" data-destination="friendly-town.html" data-action="Walk into town">
+          <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-otter-success-warm-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
+          <span>Friendly Town</span>
+        </label>
+        <label>
+          <input type="radio" name="tour" value="rabbit"
+            data-figure="../src/assets/orchard-vale/characters/fullbody/character-rabbit-planner-standing-1024.webp"
+            data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-hearthside-mailroom-wide-21x9.webp"
+            data-line="Three things before lunch. I’ve left a little white space on the calendar for the unexpected." data-guide="Rabbit Planner" data-destination="orchard-morning-briefing.html" data-action="Open the briefing">
+          <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-rabbit-planner-attentive-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
+          <span>Morning Briefing</span>
+        </label>
+        <label>
+          <input type="radio" name="tour" value="owl"
+            data-figure="../src/assets/orchard-vale/characters/fullbody/character-owl-scholar-seated-1024.webp"
+            data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-library-studyhall-wide-21x9.webp"
+            data-line="I’ve left a ribbon at the findings. Follow the footnotes if you want to check my work." data-guide="Owl Scholar" data-destination="orchard-research-report.html" data-action="Read the report">
+          <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-owl-scholar-neutral-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
+          <span>Field Report</span>
+        </label>
+        <label>
+          <input type="radio" name="tour" value="squirrel"
+            data-figure="../src/assets/orchard-vale/characters/fullbody/character-squirrel-resource-manager-standing-1024.webp"
+            data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-prosperity-grove-finance-wide-21x9.webp"
+            data-line="I count the winter stores twice. Pick a month and see which shelf is getting bare." data-guide="Squirrel Steward" data-destination="prosperity-grove-ledger.html" data-action="Balance the ledger">
+          <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-squirrel-resource-manager-busy-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
+          <span>Household Ledger</span>
+        </label>
+        <label>
+          <input type="radio" name="tour" value="badger"
+            data-figure="../src/assets/orchard-vale/characters/fullbody/character-badger-orchestrator-standing-1024.webp"
+            data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-watchtower-monitoring-wide-21x9.webp"
+            data-line="The mill’s running hot. Find it on the map and send someone from the guild to lend a paw." data-guide="Bramble Badger" data-destination="command-center.html" data-action="Visit Command Center">
+          <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-badger-orchestrator-neutral-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
+          <span>Command Center</span>
+        </label>
+        <label>
+          <input type="radio" name="tour" value="fox"
+            data-figure="../src/assets/orchard-vale/characters/fullbody/character-fox-implementer-standing-1024.webp"
+            data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-workshop-forge-wide-21x9.webp"
+            data-line="I’ve put the tools back on their hooks. Pick a piece, try it on parchment, then copy it into your page." data-guide="Fox Implementer" data-destination="asset-pattern-library.html" data-action="Browse the patterns">
+          <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-fox-implementer-focused-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
+          <span>Pattern Library</span>
+        </label>
+      </fieldset>
 
       <section class="ov-panel showcase-panel" aria-labelledby="directory-title">
         <div class="ov-panel-title showcase-panel__head">
-          <h2 id="directory-title" class="showcase-panel__heading">All Destinations</h2>
+          <h2 tabindex="-1" id="directory-title" class="showcase-panel__heading">All Destinations</h2>
           <p class="showcase-count" id="filter-status" aria-live="polite">Showing 12 of 12 destinations</p>
         </div>
 
@@ -178,7 +156,6 @@
               </a>
               <div class="demo-body">
                 <div class="ov-chip-row">
-                  <span class="ov-chip ov-chip--green">New</span>
                   <span class="ov-chip ov-chip--red">Flagship App</span>
                   <span class="ov-chip ov-chip--amber">Mail &amp; Calendar</span>
                 </div>
@@ -190,7 +167,7 @@
 
             <article class="demo-card ov-card ov-card--interactive ov-card--red" data-showcase-item data-category="flagship">
               <a class="thumb-link" href="command-center.html" aria-label="Open Command Center flagship demo">
-                <img src="screenshots/command-center-desktop.png" alt="Command Center operations dashboard screenshot" decoding="async" loading="lazy" width="1440" height="1490">
+                <img src="screenshots/command-center-desktop.png" alt="Command Center operations dashboard screenshot" decoding="async" loading="lazy" width="1440" height="1562">
               </a>
               <div class="demo-body">
                 <div class="ov-chip-row">
@@ -220,7 +197,7 @@
 
             <article class="demo-card ov-card ov-card--interactive ov-card--purple" data-showcase-item data-category="flagship">
               <a class="thumb-link" href="scholars-hollow-workbench.html" aria-label="Open Scholar's Hollow Workbench demo">
-                <img src="screenshots/scholars-hollow-workbench-desktop.png" alt="Scholar's Hollow Workbench research demo screenshot" decoding="async" loading="lazy" width="1440" height="1600">
+                <img src="screenshots/scholars-hollow-workbench-desktop.png" alt="Scholar's Hollow Workbench research demo screenshot" decoding="async" loading="lazy" width="1440" height="1598">
               </a>
               <div class="demo-body">
                 <div class="ov-chip-row">
@@ -228,14 +205,14 @@
                   <span class="ov-chip ov-chip--blue">Research Workbench</span>
                 </div>
                 <h3>Scholar's Hollow Workbench</h3>
-                <p>Research-and-writing workspace with report metrics, study library, document editor, evidence cards, citations, fact-checking, and export controls.</p>
+                <p>Research-and-writing workspace with report metrics, study library, document editor, evidence cards, citations, a simulated fact-check, and export controls.</p>
                 <a class="ov-button ov-button--sm open-link" href="scholars-hollow-workbench.html">Open Demo</a>
               </div>
             </article>
 
             <article class="demo-card ov-card ov-card--interactive ov-card--green" data-showcase-item data-category="flagship">
               <a class="thumb-link" href="prosperity-grove-ledger.html" aria-label="Open Prosperity Grove Ledger demo">
-                <img src="screenshots/prosperity-grove-ledger-desktop.png" alt="Prosperity Grove Ledger finance demo screenshot" decoding="async" loading="lazy" width="1440" height="2239">
+                <img src="screenshots/prosperity-grove-ledger-desktop.png" alt="Prosperity Grove Ledger finance demo screenshot" decoding="async" loading="lazy" width="1440" height="2189">
               </a>
               <div class="demo-body">
                 <div class="ov-chip-row">
@@ -250,7 +227,7 @@
 
             <article class="demo-card ov-card ov-card--interactive ov-card--blue" data-showcase-item data-category="templates">
               <a class="thumb-link" href="orchard-morning-briefing.html" aria-label="Open Morning Briefing template demo">
-                <img src="screenshots/orchard-morning-briefing-desktop.png" alt="Orchard Vale Morning Briefing demo screenshot" decoding="async" loading="lazy" width="1440" height="1951">
+                <img src="screenshots/orchard-morning-briefing-desktop.png" alt="Orchard Vale Morning Briefing demo screenshot" decoding="async" loading="lazy" width="1440" height="1901">
               </a>
               <div class="demo-body">
                 <div class="ov-chip-row">
@@ -280,7 +257,7 @@
 
             <article class="demo-card ov-card ov-card--interactive ov-card--green" data-showcase-item data-category="civic">
               <a class="thumb-link" href="friendly-town.html" aria-label="Open Friendly Town article demo">
-                <img src="screenshots/friendly-town-desktop.png" alt="Friendly Town editorial article demo screenshot" decoding="async" loading="lazy" width="1440" height="3724">
+                <img src="screenshots/friendly-town-desktop.png" alt="Friendly Town editorial article demo screenshot" decoding="async" loading="lazy" width="1440" height="3510">
               </a>
               <div class="demo-body">
                 <div class="ov-chip-row">
@@ -295,7 +272,7 @@
 
             <article class="demo-card ov-card ov-card--interactive ov-card--green" data-showcase-item data-category="civic">
               <a class="thumb-link" href="town-notice-board.html" aria-label="Open Town Notice Board demo">
-                <img src="screenshots/town-notice-board-desktop.png" alt="Town Notice Board civic demo screenshot" decoding="async" loading="lazy" width="1440" height="2146">
+                <img src="screenshots/town-notice-board-desktop.png" alt="Town Notice Board civic demo screenshot" decoding="async" loading="lazy" width="1440" height="2080">
               </a>
               <div class="demo-body">
                 <div class="ov-chip-row">
@@ -310,7 +287,7 @@
 
             <article class="demo-card ov-card ov-card--interactive ov-card--amber" data-showcase-item data-category="galleries">
               <a class="thumb-link" href="character-gallery.html" aria-label="Open Character Registry demo">
-                <img src="screenshots/character-gallery-desktop.png" alt="Character Registry showcase screenshot" decoding="async" loading="lazy" width="1440" height="2822">
+                <img src="screenshots/character-gallery-desktop.png" alt="Character Registry showcase screenshot" decoding="async" loading="lazy" width="1440" height="2603">
               </a>
               <div class="demo-body">
                 <div class="ov-chip-row">
@@ -318,7 +295,7 @@
                   <span class="ov-chip ov-chip--purple">20 Character Assets</span>
                 </div>
                 <h3>Character Registry</h3>
-                <p>Full cast showcase for every Orchard Vale full-body helper and matching avatar, with role filtering, one-click path copy, and an accessible lightbox.</p>
+                <p>Meet the ten woodland helpers in their favorite places. Inspect each illustration, filter the cast by role, or copy a portrait or full-body path.</p>
                 <a class="ov-button ov-button--sm open-link" href="character-gallery.html">Open Demo</a>
               </div>
             </article>
@@ -333,7 +310,7 @@
                   <span class="ov-chip ov-chip--green">301 Kit Assets</span>
                 </div>
                 <h3>Asset Pattern Library</h3>
-                <p>Browse 301 assets and copy paths or snippets. Use the Component Examples tab to try buttons, charts, and motion before adding them to your page.</p>
+                <p>Browse 301 assets or <a href="asset-pattern-library.html#recipes">build a scene</a>. Pair a character with a backdrop, set the light and copy the HTML.</p>
                 <a class="ov-button ov-button--sm open-link" href="asset-pattern-library.html">Open Demo</a>
               </div>
             </article>

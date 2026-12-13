@@ -215,7 +215,7 @@
         }
 
         if (window.OrchardVale && typeof window.OrchardVale.toast === 'function') {
-          window.OrchardVale.toast('Notice pinned: "' + title + '".', 'success');
+          window.OrchardVale.toast('Elowen Thistle · “I’ve pinned ‘' + title + '’ at the top of the board.”', 'success');
         }
       });
     }

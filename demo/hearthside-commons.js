@@ -1205,7 +1205,7 @@
     els.replyTextarea.removeAttribute('aria-invalid');
 
     refreshMail();
-    showCourierConfirmation('Courier dispatched to ' + msg.sender + '!');
+    showCourierConfirmation('Robin Courier · “I’ve got your reply for ' + msg.sender + '.”');
     notify('Reply sent to ' + msg.sender + '.', 'success');
     pushChronicle('mail', 'Replied to ' + msg.sender + ' on "' + msg.subject + '"');
   });
@@ -1292,7 +1292,7 @@
     }
 
     refreshMail();
-    showCourierConfirmation('New dispatch sealed & sent to ' + recipientName + '!');
+    showCourierConfirmation('Robin Courier · “Sealed and addressed to ' + recipientName + '. I’m off!”');
     notify('Dispatched "' + subject + '" to ' + recipientName + '.', 'success');
     pushChronicle('mail', 'Sent "' + subject + '" to ' + recipientName);
   });

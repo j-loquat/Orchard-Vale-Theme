@@ -27,8 +27,15 @@
 
 .ledger-page .ledger-hero {
   background:
-    linear-gradient(90deg, rgba(15, 40, 24, 0.96), rgba(23, 56, 32, 0.72)),
+    linear-gradient(90deg, rgba(15, 40, 24, 0.96), rgba(23, 56, 32, 0.90) 55%, rgba(23, 56, 32, 0.08) 100%),
     url("../src/assets/orchard-vale/scenes/wide-16x9/scene-prosperity-grove-finance-wide-16x9.webp") center 45% / cover;
+}
+
+@media (max-width: 1080px) {
+  .ledger-page .ledger-hero {
+    background: linear-gradient(#0d2919dc, #112b1ad4),
+      url("../src/assets/orchard-vale/scenes/wide-16x9/scene-prosperity-grove-finance-wide-16x9.webp") center / cover;
+  }
 }
 
 .ledger-kpi-strip {
@@ -466,7 +473,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+.advisor-panel .ov-panel__body {
+  background: linear-gradient(transparent 0, #f8edcf 192px),
+    url("../src/assets/orchard-vale/scenes/wide-16x9/scene-prosperity-grove-finance-wide-16x9.webp") center top / 100% 192px no-repeat;
+}
 .advisor-panel .ov-panel__body > img {
+  filter: drop-shadow(0 0 7px #fff2c8) drop-shadow(1px 4px 2px #50250980);
   width: 186px;
   height: 186px;
   margin: -10px auto 6px;

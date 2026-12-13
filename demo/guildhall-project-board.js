@@ -879,6 +879,7 @@
 
     var body = document.getElementById('detail-drawer-body');
     if (!body) return;
+    var drawerFocus = body.contains(document.activeElement) ? document.activeElement.id : '';
     body.textContent = '';
 
     var steward = getSteward(task.assignee);
@@ -904,6 +905,22 @@
     helperImg.decoding = 'async';
     hero.appendChild(helperImg);
     body.appendChild(hero);
+
+    var nextStep = task.subtasks.find(function (step) { return !step.done; });
+    var advice;
+    if (task.blocked) advice = 'I’ll hold this here until we clear the blocker.';
+    else if (task.lane === 'Done') advice = nextStep
+      ? 'It’s marked done, but there’s still an open box on my list.'
+      : 'That’s one for the guild records. All done.';
+    else if (nextStep) advice = 'Next on my list — ' + nextStep.text;
+    else if (task.lane === 'In Review') advice = 'Ready for a second pair of eyes.';
+    else if (task.subtasks.length) advice = 'Every box is ticked. Shall we send it for review?';
+    else advice = 'Let’s give this a first step.';
+    var note = createEl('p', 'ov-dispatch');
+    var message = createEl('span', '');
+    message.append(createEl('strong', '', steward.name), ' “' + advice + '”');
+    note.appendChild(message);
+    body.appendChild(note);
 
     if (task.blocked) {
       var banner = createEl('div', 'detail-blocked-banner');
@@ -996,6 +1013,7 @@
     var blockedLabel = createEl('label', 'ov-check');
     var blockedInput = document.createElement('input');
     blockedInput.type = 'checkbox';
+    blockedInput.id = 'detail-blocked';
     blockedInput.checked = !!task.blocked;
     blockedInput.addEventListener('change', function () {
       task.blocked = blockedInput.checked;
@@ -1056,6 +1074,7 @@
         var chkLabel = createEl('label', 'ov-check');
         var cb = document.createElement('input');
         cb.type = 'checkbox';
+        cb.id = 'detail-subtask-' + idx;
         cb.checked = !!subtask.done;
         cb.addEventListener('change', function () {
           subtask.done = cb.checked;
@@ -1178,6 +1197,8 @@
     comForm.appendChild(comSubmit);
     comSection.appendChild(comForm);
     body.appendChild(comSection);
+    var restored = drawerFocus && document.getElementById(drawerFocus);
+    if (restored) restored.focus({ preventScroll: true });
   }
 
   /* ------------------------------------------------------------------------ */

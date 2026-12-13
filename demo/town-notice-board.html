@@ -32,14 +32,16 @@
   </header>
 
   <main id="main-content">
-    <section class="board-hero" aria-labelledby="page-title">
-      <div class="hero-panel">
+    <section class="ov-scene board-hero" aria-labelledby="page-title">
+      <div class="ov-scene__view" aria-hidden="true">
+        <img class="ov-scene__landscape" src="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-hearthside-mailroom-wide-21x9.webp" width="2560" height="1080" fetchpriority="high" alt="" decoding="async">
+        <img class="ov-scene__figure" src="../src/assets/orchard-vale/characters/fullbody/character-rabbit-planner-standing-1024.webp" width="768" height="768" fetchpriority="high" alt="" decoding="async">
+      </div>
+      <button type="button" class="ov-scene__lamp" data-ov-lantern hidden>Lantern light</button>
+      <div class="ov-scene__copy hero-panel">
         <p class="ov-kicker hero-kicker">Town Green Bulletin</p>
         <h1 id="page-title">Today In Orchard Vale</h1>
         <p>Announcements, gatherings, neighborly requests, and useful directions from the village notice board.</p>
-      </div>
-      <div class="hero-lantern-wrap" aria-hidden="true">
-        <div class="ov-sprite ov-sprite--lantern ov-sprite--lg hero-lantern"></div>
       </div>
     </section>
 
@@ -55,7 +57,7 @@
               </div>
             </div>
             <button type="button" class="ov-button ov-button--brass ov-button--sm" data-ov-dialog-open="pin-notice-dialog">
-              <img src="../src/assets/orchard-vale/icons/icon-action-add-32.svg" alt="" width="20" height="20" decoding="async">
+              <img src="../src/assets/orchard-vale/icons/icon-action-add-32.svg" alt="" width="20" height="20" decoding="async" loading="lazy">
               Pin a notice
             </button>
           </div>
