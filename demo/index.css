@@ -27,6 +27,13 @@
 }
 
 .hub-mast .ov-button { text-shadow: none; }
+.guided-tour {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ov-space-2);
+  min-width: 0;
+}
+
 .hub-tour { min-height: clamp(385px, 32vw, 470px); }
 .hub-tour h1 {
   font-size: clamp(3rem, 6.2cqi, 6rem);
@@ -62,7 +69,7 @@
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
-  margin: -4px 0 0;
+  margin: 0;
   min-width: 0;
   padding: 10px 12px 12px;
   color: var(--ov-paper);

@@ -25,76 +25,78 @@
         <a class="ov-button ov-button--brass" href="../starter/index.html">Setup guide &rarr;</a>
       </header>
 
-      <section class="ov-scene hub-tour" aria-labelledby="page-title">
-        <div class="ov-scene__view" aria-hidden="true">
-          <img class="ov-scene__landscape" src="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-orchard-vale-village-wide-21x9.webp" width="2560" height="1080" fetchpriority="high" alt="" decoding="async" loading="eager">
-          <img class="ov-scene__figure" src="../src/assets/orchard-vale/characters/fullbody/character-otter-success-standing-1024.webp" width="768" height="768" fetchpriority="high" alt="" decoding="async" loading="eager">
-        </div>
-        <button class="ov-scene__lamp" type="button" data-ov-lantern hidden>Lantern light</button>
-        <div class="ov-scene__copy">
-          <p class="ov-kicker">The storybook theme kit</p>
-          <h1 id="page-title">Orchard Vale</h1>
-          <hr class="ov-divider" aria-hidden="true">
-          <div aria-live="polite" aria-atomic="true">
-            <blockquote id="tour-line">“Take the path by the mill. The baker keeps a chair by the door for anyone with a story.”</blockquote>
-            <p class="tour-byline" id="tour-guide">— Marrow Fen</p>
-          </div>
-          <a class="ov-button ov-button--brass" id="tour-link" href="friendly-town.html">Walk into town &rarr;</a>
-          <a class="tour-cast-link" href="character-gallery.html">Meet the cast</a>
-        </div>
-      </section>
+      <div class="guided-tour">
+        <fieldset class="tour-roster" hidden>
+          <legend>Choose your guide</legend>
+          <label>
+            <input type="radio" name="tour" aria-controls="guide-scene" value="otter" checked
+              data-figure="../src/assets/orchard-vale/characters/fullbody/character-otter-success-standing-1024.webp"
+              data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-orchard-vale-village-wide-21x9.webp"
+              data-line="Take the path by the mill. The baker keeps a chair by the door for anyone with a story." data-guide="Marrow Fen" data-destination="friendly-town.html" data-action="Walk into town">
+            <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-otter-success-warm-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
+            <span>Friendly Town</span>
+          </label>
+          <label>
+            <input type="radio" name="tour" aria-controls="guide-scene" value="rabbit"
+              data-figure="../src/assets/orchard-vale/characters/fullbody/character-rabbit-planner-standing-1024.webp"
+              data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-hearthside-mailroom-wide-21x9.webp"
+              data-line="Three things before lunch. I’ve left a little white space on the calendar for the unexpected." data-guide="Rabbit Planner" data-destination="orchard-morning-briefing.html" data-action="Open the briefing">
+            <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-rabbit-planner-attentive-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
+            <span>Morning Briefing</span>
+          </label>
+          <label>
+            <input type="radio" name="tour" aria-controls="guide-scene" value="owl"
+              data-figure="../src/assets/orchard-vale/characters/fullbody/character-owl-scholar-seated-1024.webp"
+              data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-library-studyhall-wide-21x9.webp"
+              data-line="I’ve left a ribbon at the findings. Follow the footnotes if you want to check my work." data-guide="Owl Scholar" data-destination="orchard-research-report.html" data-action="Read the report">
+            <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-owl-scholar-neutral-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
+            <span>Field Report</span>
+          </label>
+          <label>
+            <input type="radio" name="tour" aria-controls="guide-scene" value="squirrel"
+              data-figure="../src/assets/orchard-vale/characters/fullbody/character-squirrel-resource-manager-standing-1024.webp"
+              data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-prosperity-grove-finance-wide-21x9.webp"
+              data-line="I count the winter stores twice. Pick a month and see which shelf is getting bare." data-guide="Squirrel Steward" data-destination="prosperity-grove-ledger.html" data-action="Balance the ledger">
+            <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-squirrel-resource-manager-busy-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
+            <span>Household Ledger</span>
+          </label>
+          <label>
+            <input type="radio" name="tour" aria-controls="guide-scene" value="badger"
+              data-figure="../src/assets/orchard-vale/characters/fullbody/character-badger-orchestrator-standing-1024.webp"
+              data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-watchtower-monitoring-wide-21x9.webp"
+              data-line="The mill’s running hot. Find it on the map and send someone from the guild to lend a paw." data-guide="Bramble Badger" data-destination="command-center.html" data-action="Visit Command Center">
+            <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-badger-orchestrator-neutral-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
+            <span>Command Center</span>
+          </label>
+          <label>
+            <input type="radio" name="tour" aria-controls="guide-scene" value="fox"
+              data-figure="../src/assets/orchard-vale/characters/fullbody/character-fox-implementer-standing-1024.webp"
+              data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-workshop-forge-wide-21x9.webp"
+              data-line="I’ve put the tools back on their hooks. Pick a piece, try it on parchment, then copy it into your page." data-guide="Fox Implementer" data-destination="asset-pattern-library.html" data-action="Browse the patterns">
+            <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-fox-implementer-focused-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
+            <span>Pattern Library</span>
+          </label>
+        </fieldset>
 
-      <fieldset class="tour-roster" hidden>
-        <legend>Choose your guide</legend>
-        <label>
-          <input type="radio" name="tour" value="otter" checked
-            data-figure="../src/assets/orchard-vale/characters/fullbody/character-otter-success-standing-1024.webp"
-            data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-orchard-vale-village-wide-21x9.webp"
-            data-line="Take the path by the mill. The baker keeps a chair by the door for anyone with a story." data-guide="Marrow Fen" data-destination="friendly-town.html" data-action="Walk into town">
-          <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-otter-success-warm-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
-          <span>Friendly Town</span>
-        </label>
-        <label>
-          <input type="radio" name="tour" value="rabbit"
-            data-figure="../src/assets/orchard-vale/characters/fullbody/character-rabbit-planner-standing-1024.webp"
-            data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-hearthside-mailroom-wide-21x9.webp"
-            data-line="Three things before lunch. I’ve left a little white space on the calendar for the unexpected." data-guide="Rabbit Planner" data-destination="orchard-morning-briefing.html" data-action="Open the briefing">
-          <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-rabbit-planner-attentive-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
-          <span>Morning Briefing</span>
-        </label>
-        <label>
-          <input type="radio" name="tour" value="owl"
-            data-figure="../src/assets/orchard-vale/characters/fullbody/character-owl-scholar-seated-1024.webp"
-            data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-library-studyhall-wide-21x9.webp"
-            data-line="I’ve left a ribbon at the findings. Follow the footnotes if you want to check my work." data-guide="Owl Scholar" data-destination="orchard-research-report.html" data-action="Read the report">
-          <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-owl-scholar-neutral-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
-          <span>Field Report</span>
-        </label>
-        <label>
-          <input type="radio" name="tour" value="squirrel"
-            data-figure="../src/assets/orchard-vale/characters/fullbody/character-squirrel-resource-manager-standing-1024.webp"
-            data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-prosperity-grove-finance-wide-21x9.webp"
-            data-line="I count the winter stores twice. Pick a month and see which shelf is getting bare." data-guide="Squirrel Steward" data-destination="prosperity-grove-ledger.html" data-action="Balance the ledger">
-          <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-squirrel-resource-manager-busy-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
-          <span>Household Ledger</span>
-        </label>
-        <label>
-          <input type="radio" name="tour" value="badger"
-            data-figure="../src/assets/orchard-vale/characters/fullbody/character-badger-orchestrator-standing-1024.webp"
-            data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-watchtower-monitoring-wide-21x9.webp"
-            data-line="The mill’s running hot. Find it on the map and send someone from the guild to lend a paw." data-guide="Bramble Badger" data-destination="command-center.html" data-action="Visit Command Center">
-          <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-badger-orchestrator-neutral-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
-          <span>Command Center</span>
-        </label>
-        <label>
-          <input type="radio" name="tour" value="fox"
-            data-figure="../src/assets/orchard-vale/characters/fullbody/character-fox-implementer-standing-1024.webp"
-            data-landscape="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-workshop-forge-wide-21x9.webp"
-            data-line="I’ve put the tools back on their hooks. Pick a piece, try it on parchment, then copy it into your page." data-guide="Fox Implementer" data-destination="asset-pattern-library.html" data-action="Browse the patterns">
-          <img class="ov-avatar" src="../src/assets/orchard-vale/characters/avatars/avatar-fox-implementer-focused-512.webp" alt="" width="48" height="48" decoding="async" loading="lazy">
-          <span>Pattern Library</span>
-        </label>
-      </fieldset>
+        <section class="ov-scene hub-tour" id="guide-scene" aria-labelledby="page-title">
+          <div class="ov-scene__view" aria-hidden="true">
+            <img class="ov-scene__landscape" src="../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-orchard-vale-village-wide-21x9.webp" width="2560" height="1080" fetchpriority="high" alt="" decoding="async" loading="eager">
+            <img class="ov-scene__figure" src="../src/assets/orchard-vale/characters/fullbody/character-otter-success-standing-1024.webp" width="768" height="768" fetchpriority="high" alt="" decoding="async" loading="eager">
+          </div>
+          <button class="ov-scene__lamp" type="button" data-ov-lantern hidden>Lantern light</button>
+          <div class="ov-scene__copy">
+            <p class="ov-kicker">The storybook theme kit</p>
+            <h1 id="page-title">Orchard Vale</h1>
+            <hr class="ov-divider" aria-hidden="true">
+            <div aria-live="polite" aria-atomic="true">
+              <blockquote id="tour-line">“Take the path by the mill. The baker keeps a chair by the door for anyone with a story.”</blockquote>
+              <p class="tour-byline" id="tour-guide">— Marrow Fen</p>
+            </div>
+            <a class="ov-button ov-button--brass" id="tour-link" href="friendly-town.html">Walk into town &rarr;</a>
+            <a class="tour-cast-link" href="character-gallery.html">Meet the cast</a>
+          </div>
+        </section>
+      </div>
 
       <section class="ov-panel showcase-panel" aria-labelledby="directory-title">
         <div class="ov-panel-title showcase-panel__head">
