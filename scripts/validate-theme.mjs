@@ -197,7 +197,7 @@ function checkJsSyntax(file) {
 
 async function imageCandidates() {
   const scopes = [path.join(root, "src", "assets", "orchard-vale"), path.join(root, "demo", "screenshots")];
-  const isImage = (file) => /\.(?:png|webp|jpe?g)$/i.test(file);
+  const isImage = (file) => /\.(?:png|webp|gif|jpe?g)$/i.test(file);
   try {
     // Tracked plus untracked-but-not-ignored files: exactly what could ever be committed.
     const output = execFileSync(
@@ -228,6 +228,9 @@ async function checkImageMagic(file) {
   } else if (extension === ".webp") {
     expected = "WebP (RIFF....WEBP)";
     ok = buffer.length >= 12 && buffer.toString("ascii", 0, 4) === "RIFF" && buffer.toString("ascii", 8, 12) === "WEBP";
+  } else if (extension === ".gif") {
+    expected = "GIF87a or GIF89a";
+    ok = buffer.length >= 13 && /^GIF8[79]a$/.test(buffer.toString("ascii", 0, 6));
   } else {
     expected = "JPEG (FF D8 FF)";
     ok = buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
@@ -238,6 +241,7 @@ async function checkImageMagic(file) {
     if (buffer[0] === 0xff && buffer[1] === 0xd8) actual = "JPEG data";
     else if (buffer.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47]))) actual = "PNG data";
     else if (buffer.toString("ascii", 0, 4) === "RIFF") actual = "RIFF/WebP data";
+    else if (buffer.toString("ascii", 0, 3) === "GIF") actual = "GIF data";
     errors.push(`${relative(file)}: extension ${extension} does not match file content (expected ${expected}, found ${actual}; header bytes ${head})`);
   }
 }
@@ -271,6 +275,10 @@ async function checkAssetManifests() {
       contents = await readFile(target);
     } catch (error) {
       return `could not read ${entry.path}: ${error.code}`;
+    }
+    if (entry.format === "gif" && (contents.length < 10 ||
+        contents.readUInt16LE(6) !== entry.width || contents.readUInt16LE(8) !== entry.height)) {
+      return `${entry.path}: GIF dimensions do not match the manifest`;
     }
     // Git stores SVGs with LF even when their working-tree copies use CRLF.
     const bytes = path.extname(target) === ".svg"

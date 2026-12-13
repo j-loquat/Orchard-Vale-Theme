@@ -19,17 +19,20 @@
     var stage = document.querySelector('.registry-stage');
     var picker = stage.querySelector('.cast-picker');
     var jump = document.getElementById('cast-jump');
+    var stageMotion = document.getElementById('cast-motion');
+    var selected = cards[0].querySelector('.character-stage-btn');
+    var playing = null;
     var lines = {
-      fox: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-workshop-forge-wide-21x9.webp', 'I always test the hinges before I hang the door. Shall we try the smallest fix first?'],
-      badger: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-watchtower-monitoring-wide-21x9.webp', 'The mill needs a spare pair of paws. Who’s free once the market opens?'],
-      owl: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-library-studyhall-wide-21x9.webp', 'Page forty, third line down. That’s where the two accounts part company.'],
-      rabbit: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-guildhall-planner-wide-21x9.webp', 'A little space between appointments keeps one late train from spoiling the day.'],
-      mouse: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-hearthside-mailroom-wide-21x9.webp', 'I’ve put a date on every draft. Now we can settle which one really came last.'],
-      mole: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-watermill-automation-wide-21x9.webp', 'Hear that little knock every third turn? That’s where I’d start looking.'],
-      robin: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-stables-deployment-wide-21x9.webp', 'Last collection before dusk! Give me a name and a doorstep and I’ll do the rest.'],
-      otter: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-orchard-vale-village-wide-21x9.webp', 'You found us! Come sit by the bridge and tell me what you’ve tried so far.'],
+      fox: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-workshop-forge-wide-21x9.webp', 'Start with a level foundation. By teatime we’ll be hanging the door.'],
+      badger: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-watchtower-monitoring-wide-21x9.webp', 'Rabbit draws up the plan, Fox builds it, and Owl checks the work. I’ll keep us on track.'],
+      owl: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-library-studyhall-wide-21x9.webp', 'Page forty, third line down. There’s the original entry that settles it.'],
+      rabbit: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-guildhall-planner-wide-21x9.webp', 'A brass pin for each milestone. See that little gap? That’s our rainy day.'],
+      mouse: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-hearthside-mailroom-wide-21x9.webp', 'One last entry for the record. Give the ink a moment before you fold it.'],
+      mole: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-watermill-automation-wide-21x9.webp', 'Turn the wheel slowly. I’ll check each connection as we go.'],
+      robin: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-stables-deployment-wide-21x9.webp', 'Straight to the right doorstep. Watch the sign for the delivery mark.'],
+      otter: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-orchard-vale-village-wide-21x9.webp', 'You stuck with it all the way to the last tick. This gold star is yours!'],
       squirrel: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-prosperity-grove-finance-wide-21x9.webp', 'One shelf for winter, one for today. A good ledger tells you which is which.'],
-      deer: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-countryside-route-map-wide-21x9.webp', 'Before we move the gate, let’s ask who uses the path beyond it.']
+      deer: ['../src/assets/orchard-vale/scenes/ultrawide-21x9/scene-countryside-route-map-wide-21x9.webp', 'Let’s check the village charter. Ah, we can move the gate if the footpath stays open.']
     };
 
     var totalCount = cards.length;
@@ -50,6 +53,7 @@
 
       cards.forEach(function (card) {
         var show = active === 'all' || card.getAttribute('data-role') === active;
+        if (!show && playing && card.contains(playing)) setPlaying(null);
         card.hidden = !show;
         if (show) visible += 1;
       });
@@ -76,8 +80,83 @@
       });
     });
 
-    // Reuse each card's artwork and title so the stage stays in sync with the catalog.
+    // A single, opt-in GIF can be shown in the card, the scene and the lightbox.
+    // Read the original WebP from the trigger so a swap never loses its path.
+    function labelMotion(button, trigger) {
+      button.textContent = playing === trigger ? 'Show still' : 'Play GIF';
+      button.classList.toggle('is-playing', playing === trigger);
+      button.setAttribute('aria-label', button.textContent + ' for ' + trigger.closest('article').dataset.name);
+    }
+
+    function renderStage() {
+      var figure = stage.querySelector('.ov-scene__figure');
+      var src = itemFromButton(selected).src;
+      if (figure.getAttribute('src') !== src) figure.src = src;
+      labelMotion(stageMotion, selected);
+    }
+
+    function renderCard(trigger) {
+      var card = trigger.closest('article');
+      var item = itemFromButton(trigger);
+      var image = trigger.querySelector('img');
+      image.src = item.src;
+      image.alt = item.alt;
+      trigger.setAttribute('aria-label', 'Inspect ' + item.title + ' in lightbox');
+      labelMotion(card.querySelector('.card-motion'), trigger);
+    }
+
+    function setPlaying(trigger) {
+      var previous = playing;
+      playing = trigger;
+      if (previous) renderCard(previous);
+      if (playing) renderCard(playing);
+      renderStage();
+      if (lightbox && lightbox.open) renderCurrent();
+      if (playing) window.OrchardVale.announce(playing.dataset.gifAlt, 'polite');
+    }
+
+    function toggleMotion(trigger) {
+      setPlaying(playing === trigger ? null : trigger);
+    }
+
+    function playInView(trigger, preview) {
+      toggleMotion(trigger);
+      // On short screens the controls can be visible while the artwork is above the viewport.
+      if (playing && preview.getBoundingClientRect().top < 0) {
+        preview.scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    stageMotion.addEventListener('click', function () {
+      playInView(selected, stage.querySelector('.ov-scene__view'));
+    });
+    stageMotion.hidden = false;
+    renderStage();
+
+    // Recover from a missing download even when its card is off screen and lazy.
+    document.addEventListener('error', function (event) {
+      if (playing && event.target instanceof HTMLImageElement &&
+          event.target.getAttribute('src') === playing.dataset.gifSrc) {
+        setPlaying(null);
+        window.OrchardVale.toast('Could not load the GIF. Showing the still illustration.', 'warning');
+      }
+    }, true);
+
     cards.forEach(function (card, index) {
+      var trigger = card.querySelector('.character-stage-btn');
+      var motion = document.createElement('button');
+      motion.type = 'button';
+      motion.className = 'ov-button ov-button--brass ov-button--sm card-motion';
+      labelMotion(motion, trigger);
+      motion.addEventListener('click', function () { playInView(trigger, trigger); });
+      var copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'ov-button ov-button--sm';
+      copy.textContent = 'Copy GIF Path';
+      copy.dataset.ovCopy = gifPath(trigger);
+      copy.dataset.ovCopyToast = 'Copied ' + card.dataset.name + ' GIF path.';
+      card.querySelector('.card-actions').prepend(motion, copy);
+
       var label = document.createElement('label');
       label.title = card.dataset.name;
       var radio = document.createElement('input');
@@ -93,9 +172,11 @@
       picker.appendChild(label);
       radio.addEventListener('change', function () {
         var entry = lines[card.id.slice(5)];
-        var figure = stage.querySelector('.ov-scene__figure').cloneNode();
-        figure.src = card.querySelector('.character-stage-btn img').src;
-        stage.querySelector('.ov-scene__figure').replaceWith(figure);
+        selected = trigger;
+        var figure = stage.querySelector('.ov-scene__figure');
+        figure.replaceWith(figure.cloneNode());
+        if (playing && playing !== selected) setPlaying(null);
+        else renderStage();
         stage.querySelector('.ov-scene__landscape').src = entry[0];
         document.getElementById('cast-name').textContent = card.dataset.name;
         document.getElementById('cast-line').textContent = '“' + entry[1] + '”';
@@ -130,15 +211,31 @@
     var lbPrev = document.getElementById('char-lb-prev');
     var lbNext = document.getElementById('char-lb-next');
     var lbZoom = document.getElementById('char-lb-zoom');
+    var lbMotion = document.getElementById('char-lb-motion');
     var lbCopyPath = document.getElementById('char-lb-copy-path');
     var lbCopySnippet = document.getElementById('char-lb-copy-snippet');
 
     var activeItems = [];
     var activeIndex = 0;
 
+    function gifPath(btn) {
+      return btn.dataset.gifSrc.replace(/^\.\.\//, '');
+    }
+
     function itemFromButton(btn) {
+      if (btn === playing) {
+        return {
+          title: btn.closest('article').dataset.name + ' — Animated GIF',
+          alt: btn.dataset.gifAlt,
+          role: btn.dataset.lbRole,
+          variant: 'Transparent 512×512 GIF',
+          path: gifPath(btn),
+          src: btn.dataset.gifSrc
+        };
+      }
       return {
         title: btn.getAttribute('data-lb-title') || 'Character Artwork',
+        alt: btn.dataset.lbTitle,
         role: btn.getAttribute('data-lb-role') || '',
         variant: btn.getAttribute('data-lb-variant') || '',
         path: btn.getAttribute('data-lb-path') || '',
@@ -162,14 +259,17 @@
     }
 
     function renderCurrent() {
-      var item = activeItems[activeIndex];
-      if (!item) return;
+      var trigger = activeItems[activeIndex];
+      if (!trigger) return;
+      var item = itemFromButton(trigger);
+      lbMotion.hidden = !trigger.dataset.gifSrc;
+      if (!lbMotion.hidden) labelMotion(lbMotion, trigger);
 
       if (lbTitle) lbTitle.textContent = item.title;
       if (lbCounter) lbCounter.textContent = (activeIndex + 1) + ' / ' + activeItems.length;
       if (lbImage) {
         lbImage.src = item.src;
-        lbImage.alt = item.title;
+        lbImage.alt = item.alt;
       }
       if (lbPath) lbPath.textContent = item.path;
 
@@ -202,7 +302,7 @@
         return !parentCard || !parentCard.hidden;
       });
 
-      activeItems = scoped.map(itemFromButton);
+      activeItems = scoped;
       activeIndex = Math.max(0, scoped.indexOf(triggerBtn));
       setZoom(false);
       renderCurrent();
@@ -229,6 +329,7 @@
 
     if (lbPrev) lbPrev.addEventListener('click', function () { stepLightbox(-1); });
     if (lbNext) lbNext.addEventListener('click', function () { stepLightbox(1); });
+    lbMotion.addEventListener('click', function () { toggleMotion(activeItems[activeIndex]); });
 
     if (lbZoom) {
       lbZoom.addEventListener('click', function () {
@@ -244,7 +345,7 @@
 
     if (lbCopyPath) {
       lbCopyPath.addEventListener('click', function () {
-        var item = activeItems[activeIndex];
+        var item = itemFromButton(activeItems[activeIndex]);
         if (!item || !window.OrchardVale) return;
         window.OrchardVale.copyText(item.path).then(function () {
           window.OrchardVale.toast('Copied path: ' + item.path, 'success');
@@ -256,9 +357,9 @@
 
     if (lbCopySnippet) {
       lbCopySnippet.addEventListener('click', function () {
-        var item = activeItems[activeIndex];
+        var item = itemFromButton(activeItems[activeIndex]);
         if (!item || !window.OrchardVale) return;
-        var snippet = '<img src="../' + item.path + '" alt="' + item.title.replace(/"/g, '&quot;') + '" decoding="async">';
+        var snippet = '<img src="../' + item.path + '" alt="' + item.alt.replace(/"/g, '&quot;') + '" decoding="async">';
         window.OrchardVale.copyText(snippet).then(function () {
           window.OrchardVale.toast('Copied <img> snippet for ' + item.title + '.', 'success');
         }, function () {

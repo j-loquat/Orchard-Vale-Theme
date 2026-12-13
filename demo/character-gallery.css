@@ -15,6 +15,17 @@
   font: italic clamp(18px, 1.5cqi, 22px)/1.4 var(--ov-body);
 }
 
+.cast-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ov-space-2);
+}
+
+.registry-stage .ov-scene__figure {
+  height: 110%;
+  bottom: -5%;
+}
+
 .cast-picker {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -271,6 +282,18 @@
   font-size: 0.74rem;
 }
 
+:where(.card-motion, #cast-motion, #char-lb-motion)::before {
+  content: "";
+  width: 0.7em;
+  height: 0.82em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+:where(.card-motion, #cast-motion, #char-lb-motion).is-playing::before {
+  clip-path: inset(6% 0);
+}
+
 /* Contact Sheets Band */
 .contact-sheets {
   display: grid;
@@ -330,6 +353,7 @@
 .char-lightbox {
   width: min(920px, calc(100vw - 24px)) !important;
   max-height: calc(100vh - 28px);
+  overflow-y: auto;
 }
 
 .char-lb-title-wrap {
@@ -487,5 +511,23 @@
 
   .char-lb-footer {
     justify-content: flex-start;
+    padding: 10px;
+  }
+
+  .char-lb-title-wrap h2 {
+    font-size: 1.125rem;
+  }
+
+  .char-lb-toolbar {
+    padding: 8px;
+  }
+
+  .char-lb-stage {
+    min-height: 200px;
+    padding: 8px;
+  }
+
+  .char-lb-stage:not(.is-actual-size) img {
+    max-height: clamp(178px, 100dvh - 490px, 50dvh);
   }
 }

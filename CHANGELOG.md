@@ -4,6 +4,8 @@ All notable changes to Orchard Vale are recorded here. The project follows seman
 
 ## Unreleased
 
+- Added ten transparent character GIFs and on-demand playback in the Character Registry scene, cards and full-size viewer. Each helper performs a task from their role.
+
 - Added illustrated scenes with independent lantern switches, reduced-motion support, a six-guide tour, and an interactive stage for all ten woodland helpers.
 - Added a scene builder to Component Examples and a copy-ready scene to the setup guide.
 - Brought out the grain of the wood and parchment, added character responses to demo actions, and refreshed the screenshots and standalone report kit.

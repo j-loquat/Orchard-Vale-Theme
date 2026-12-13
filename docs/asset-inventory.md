@@ -1,18 +1,18 @@
 # Orchard Vale Asset Inventory
 
-Last updated: November 2026.
+Updated December 2026.
 
 Orchard Vale ships a complete, WebP-optimized asset pack across all 12 categories, backed by machine-readable manifests (`asset-manifest.json` and `asset-manifest.js`). The core implementation principle remains unchanged: text, controls, layout, charts, and interaction stay in real HTML/CSS/JS/SVG, while raster art supplies atmosphere, characters, scenes, heraldry, maps, and empty states.
 
 ## Runtime vs. Archived Footprint
 
-The runtime raster assets use `.webp`, and their source PNGs live in [`art-sources/`](../art-sources/). The current runtime footprint is **31.4 MiB** (33.0 MB), about **86%** smaller than the original ~221 MiB.
+The ten optional GIFs in [`characters/animated/`](../src/assets/orchard-vale/characters/animated/) account for 35.1 MiB. The registry starts with the WebP illustrations and requests a GIF only when someone selects **Play GIF**.
 
-- **Manifest deliverables (`src/assets/orchard-vale/asset-manifest.json`)** include 321 assets (225 SVG, 83 WebP, and 13 PNG) totaling 20.6 MiB.
-- **Full runtime tree (`src/assets/orchard-vale/`)** includes 366 files totaling 31.4 MiB. This includes the 321 deliverables, previews, contact sheets, and both manifests.
+- **Manifest deliverables (`src/assets/orchard-vale/asset-manifest.json`)** include 331 assets (225 SVG, 83 WebP, 13 PNG and 10 GIF) totaling 55.8 MiB.
+- **Full runtime tree (`src/assets/orchard-vale/`)** includes 376 files totaling 66.6 MiB, including previews, contact sheets and both manifests.
 - **Archived raw masters (`art-sources/`)** include 74 PNGs totaling 193.8 MiB (203.2 MB) across `characters/`, `empty-states/`, `heraldry/`, `maps/`, and `scenes/`.
 
-## Asset Families (321 Deliverables)
+## Asset Families (331 Deliverables)
 
 | Area | Location | Count & Format | Manifest Size | Best Use |
 | --- | --- | --- | ---: | --- |
@@ -22,7 +22,7 @@ The runtime raster assets use `.webp`, and their source PNGs live in [`art-sourc
 | Heraldry | `src/assets/orchard-vale/heraldry/` | 17 WebP | 909 KB | Crests, wax seals, crowns, laurel frames, approval/status marks (`.ov-seal`, `.ov-demo-bar`) |
 | Icons | `src/assets/orchard-vale/icons/` | 58 SVG | 56 KB | Navigation, actions, statuses, workflow, finance, export formats |
 | Data Viz | `src/assets/orchard-vale/data-viz/` | 50 SVG | 44.5 KiB | Chart frames, meters, ledger rules, timeline plaques with clear faces for live labels, and tooltips |
-| Characters | `src/assets/orchard-vale/characters/` | 20 WebP (10 avatars, 10 full-body) | 909 KB | Advisors, assignees, quotes, empty states, contextual helpers |
+| Characters | `src/assets/orchard-vale/characters/` | 20 WebP (10 avatars, 10 full-body) and 10 animated GIFs | 36.0 MiB | Advisors, assignees, task progress, approvals and rewards |
 | Empty States | `src/assets/orchard-vale/empty-states/` | 10 WebP (8 wide, 2 spot; horizontally centered) | 628 KB | Friendly blank states and help panels (`.ov-empty-state`) |
 | Scenes | `src/assets/orchard-vale/scenes/` | 20 WebP (16:9 and 21:9) | 10.84 MiB | App shells, article heroes, workbenches, onboarding |
 | Maps | `src/assets/orchard-vale/maps/` | 9 WebP backgrounds, 24 SVG markers/controls (33) | 5.79 MiB | Interactive village/district maps, route planning, location dashboards |
@@ -33,12 +33,12 @@ The runtime raster assets use `.webp`, and their source PNGs live in [`art-sourc
 
 Two generated indexes live at the root of the runtime asset directory:
 
-- `src/assets/orchard-vale/asset-manifest.json` — JSON array of all 321 deliverables with family, path, format, dimensions, and byte size.
+- `src/assets/orchard-vale/asset-manifest.json` — JSON array of all 331 deliverables with family, path, format, dimensions, and byte size.
 - `src/assets/orchard-vale/asset-manifest.js` — `file://`-safe script exposing the same manifest for static HTML pages without requiring `fetch()`.
 
 `npm run validate` checks that the two indexes agree and that each recorded byte size matches its asset. SVG sizes use the LF line endings stored by Git. The Village Overview, the six Command Center districts, and the countryside route WebP use the [daylight map masters](../art-sources/README.md#daylight-map-refresh).
 
-[`demo/asset-pattern-library.html`](../demo/asset-pattern-library.html) loads `asset-manifest.js` to power the **Developer Specimen Workbench**, exposing all **301 non-character assets** with live search, family tabs, one-click HTML/CSS snippet copy, and live spritesheet playback. All 20 character assets (plus contact sheets) are showcased in [`demo/character-gallery.html`](../demo/character-gallery.html).
+[`demo/asset-pattern-library.html`](../demo/asset-pattern-library.html) loads `asset-manifest.js` to power the **Developer Specimen Workbench**, exposing all **301 non-character assets** with live search, family tabs, one-click HTML/CSS snippet copy, and live spritesheet playback. The [Character Registry](../demo/character-gallery.html) showcases the 30 character assets and two contact sheets.
 
 ## Usage Across `src/theme/` And Demos
 

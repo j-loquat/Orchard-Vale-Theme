@@ -81,6 +81,11 @@ function pngSize(buffer) {
   return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
 }
 
+function gifSize(buffer) {
+  if (buffer.length < 13 || !/^GIF8[79]a$/.test(buffer.toString("ascii", 0, 6))) return null;
+  return { width: buffer.readUInt16LE(6), height: buffer.readUInt16LE(8) };
+}
+
 function webpSize(buffer) {
   if (buffer.length < 30 || buffer.toString("ascii", 0, 4) !== "RIFF" || buffer.toString("ascii", 8, 12) !== "WEBP") return null;
   const chunk = buffer.toString("ascii", 12, 16);
@@ -148,7 +153,7 @@ async function imageSize(file) {
     else {
       const buffer = await readFile(file);
       // Sniff the real format from the bytes first so a misnamed file still yields true dimensions.
-      size = pngSize(buffer) ?? webpSize(buffer) ?? jpegSize(buffer);
+      size = pngSize(buffer) ?? webpSize(buffer) ?? jpegSize(buffer) ?? gifSize(buffer);
     }
   } catch {
     size = null;

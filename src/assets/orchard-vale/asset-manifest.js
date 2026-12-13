@@ -440,6 +440,116 @@ window.ORCHARD_ASSET_MANIFEST = [
     "bytes": 88930
   },
   {
+    "id": "characters/character-badger-orchestrator",
+    "family": "characters",
+    "subpack": "animated",
+    "title": "Badger Orchestrator Animated",
+    "path": "src/assets/orchard-vale/characters/animated/character-badger-orchestrator.gif",
+    "format": "gif",
+    "width": 512,
+    "height": 512,
+    "bytes": 3541786
+  },
+  {
+    "id": "characters/character-deer-governance",
+    "family": "characters",
+    "subpack": "animated",
+    "title": "Deer Governance Steward Animated",
+    "path": "src/assets/orchard-vale/characters/animated/character-deer-governance.gif",
+    "format": "gif",
+    "width": 512,
+    "height": 512,
+    "bytes": 2299466
+  },
+  {
+    "id": "characters/character-fox-implementer",
+    "family": "characters",
+    "subpack": "animated",
+    "title": "Fox Implementer Animated",
+    "path": "src/assets/orchard-vale/characters/animated/character-fox-implementer.gif",
+    "format": "gif",
+    "width": 512,
+    "height": 512,
+    "bytes": 2786137
+  },
+  {
+    "id": "characters/character-mole-engineer",
+    "family": "characters",
+    "subpack": "animated",
+    "title": "Mole Engineer Animated",
+    "path": "src/assets/orchard-vale/characters/animated/character-mole-engineer.gif",
+    "format": "gif",
+    "width": 512,
+    "height": 512,
+    "bytes": 4802654
+  },
+  {
+    "id": "characters/character-mouse-clerk",
+    "family": "characters",
+    "subpack": "animated",
+    "title": "Mouse Clerk Animated",
+    "path": "src/assets/orchard-vale/characters/animated/character-mouse-clerk.gif",
+    "format": "gif",
+    "width": 512,
+    "height": 512,
+    "bytes": 3905875
+  },
+  {
+    "id": "characters/character-otter-success",
+    "family": "characters",
+    "subpack": "animated",
+    "title": "Otter Success Steward Animated",
+    "path": "src/assets/orchard-vale/characters/animated/character-otter-success.gif",
+    "format": "gif",
+    "width": 512,
+    "height": 512,
+    "bytes": 3190194
+  },
+  {
+    "id": "characters/character-owl-scholar",
+    "family": "characters",
+    "subpack": "animated",
+    "title": "Owl Scholar Animated",
+    "path": "src/assets/orchard-vale/characters/animated/character-owl-scholar.gif",
+    "format": "gif",
+    "width": 512,
+    "height": 512,
+    "bytes": 3600568
+  },
+  {
+    "id": "characters/character-rabbit-planner",
+    "family": "characters",
+    "subpack": "animated",
+    "title": "Rabbit Planner Animated",
+    "path": "src/assets/orchard-vale/characters/animated/character-rabbit-planner.gif",
+    "format": "gif",
+    "width": 512,
+    "height": 512,
+    "bytes": 5054222
+  },
+  {
+    "id": "characters/character-robin-courier",
+    "family": "characters",
+    "subpack": "animated",
+    "title": "Robin Courier Animated",
+    "path": "src/assets/orchard-vale/characters/animated/character-robin-courier.gif",
+    "format": "gif",
+    "width": 512,
+    "height": 512,
+    "bytes": 2898433
+  },
+  {
+    "id": "characters/character-squirrel-resource-manager",
+    "family": "characters",
+    "subpack": "animated",
+    "title": "Squirrel Resource Keeper Animated",
+    "path": "src/assets/orchard-vale/characters/animated/character-squirrel-resource-manager.gif",
+    "format": "gif",
+    "width": 512,
+    "height": 512,
+    "bytes": 4777073
+  },
+  {
     "id": "data-viz/axis-label-plaque-small",
     "family": "data-viz",
     "subpack": "axis",

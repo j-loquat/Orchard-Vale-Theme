@@ -14,7 +14,7 @@ This folder holds 12 interactive static HTML/CSS/JS demo pages built on the shar
 - `guildhall-project-board.html` — Flagship 3-column interactive Kanban project board (consolidating the retired `guildhall-planner.html`) with workspace/assignee filters, card movement, task details, milestone timeline, and activity feed.
 - `scholars-hollow-workbench.html` — Research-and-writing workbench with interactive document editing, study library, inline report/donut charts, evidence cards, citations, fact-check controls, and export actions.
 - `prosperity-grove-ledger.html` — Finance and household-ledger dashboard with real multi-month math, live SVG income/expense and donut charts, budget meters, transactions, goals, bills, and an accessible add-record dialog.
-- `character-gallery.html` — Select any of ten portraits to visit the character in a painted setting, then open the matching artwork, filter by role, or copy file paths.
+- `character-gallery.html` — Select a portrait and choose **Play GIF** to watch the helper work. The scene, card and full-size viewer share the same playback choice. Copy paths for stills, avatars and transparent GIFs.
 - `asset-pattern-library.html` — Developer Specimen Workbench powered by `asset-manifest.js`, exposing all 301 non-character assets with live search, family tabs, one-click copyable snippets, live motion playback, and [a scene builder](asset-pattern-library.html#recipes) with copyable HTML.
 
 ## Interaction Scope

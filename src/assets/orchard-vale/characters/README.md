@@ -32,6 +32,25 @@ This pack contains transparent WebP character assets (avatars `256x256`, full-bo
 - `fullbody/character-robin-courier-perched-1024.webp` - Robin Courier Perched
 - `fullbody/character-squirrel-resource-manager-standing-1024.webp` - Squirrel Resource Manager Standing
 
+### Animated helpers
+
+Each transparent GIF loops every 5.12 seconds on a 512 × 512 canvas. The framing matches the square full-body WebP. In the [Character Registry](../../../../demo/character-gallery.html), choose **Play GIF** to preview a loop over its scene or **Copy GIF Path** to reuse it.
+
+| Asset | Action |
+| --- | --- |
+| [Badger Orchestrator](animated/character-badger-orchestrator.gif) | Assigns work to three helpers and ticks off their tasks. |
+| [Deer Governance Steward](animated/character-deer-governance.gif) | Turns a rulebook page, highlights a clause and approves it. |
+| [Fox Implementer](animated/character-fox-implementer.gif) | Builds a cottage from the foundation to the roof. |
+| [Mole Engineer](animated/character-mole-engineer.gif) | Runs the machine and checks connections on a diagram. |
+| [Mouse Clerk](animated/character-mouse-clerk.gif) | Writes a record in ink and lifts the quill. |
+| [Otter Success Steward](animated/character-otter-success.gif) | Checks off a goal and presents a gold star medal. |
+| [Owl Scholar](animated/character-owl-scholar.gif) | Examines a passage with a magnifying glass and verifies the source. |
+| [Rabbit Planner](animated/character-rabbit-planner.gif) | Traces a route between pins on the planning board. |
+| [Robin Courier](animated/character-robin-courier.gif) | Announces a letter and marks it delivered. |
+| [Squirrel Resource Keeper](animated/character-squirrel-resource-manager.gif) | Tallies supplies and stacks coins in the chest. |
+
+Keep the WebP as the default and offer a way to return to it. Load the GIF on request. A GIF plays as soon as its image loads, even with reduced motion enabled. Keep real task status in HTML so the animation can be turned off without losing information.
+
 ## Usage Guidance
 
 - Use avatar portraits in rosters, comments, owner chips, assistant panels, and guild/team selectors.
@@ -42,7 +61,7 @@ This pack contains transparent WebP character assets (avatars `256x256`, full-bo
 
 ## Files
 
-- `characters-preview.html` shows all assets in a browser grid.
+- `characters-preview.html` shows the static artwork in a browser grid.
 - `characters-avatar-contact-sheet.png` reviews the avatar set.
 - `characters-fullbody-contact-sheet.png` reviews the full-body set.
 - `characters-contact-sheet.png` combines both sheets.

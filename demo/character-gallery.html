@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Orchard Vale Character Registry showcasing all 10 full-body helpers and 10 matching avatar portraits in WebP format with role filters, copyable paths, and an accessible lightbox.">
+  <meta name="description" content="Meet ten Orchard Vale helpers at work. Preview transparent animated GIFs, full-body illustrations and avatars, filter by role, and copy asset paths.">
   <meta name="theme-color" content="#173820">
   <title>Orchard Vale Character Registry</title>
   <link rel="stylesheet" href="../src/theme/index.css">
@@ -38,9 +38,12 @@
           </fieldset>
           <div aria-live="polite" aria-atomic="true">
             <h2 id="cast-name">Fox Implementer</h2>
-            <blockquote id="cast-line">“I always test the hinges before I hang the door. Shall we try the smallest fix first?”</blockquote>
+            <blockquote id="cast-line">“Start with a level foundation. By teatime we’ll be hanging the door.”</blockquote>
           </div>
-          <a class="ov-button ov-button--brass" id="cast-jump" href="#char-fox">View artwork &amp; copy paths &darr;</a>
+          <div class="cast-actions">
+            <button class="ov-button ov-button--brass" id="cast-motion" type="button" hidden>Play GIF</button>
+            <a class="ov-button ov-button--paper" id="cast-jump" href="#char-fox">Artwork &amp; paths &darr;</a>
+          </div>
         </div>
       </header>
 
@@ -95,6 +98,8 @@
                 data-lightbox-trigger
                 data-lb-title="Fox Implementer — Full-Body Helper"
                 data-lb-role="Build &amp; Engineering"
+                data-gif-src="../src/assets/orchard-vale/characters/animated/character-fox-implementer.gif"
+                data-gif-alt="Fox Implementer builds a cottage from the foundations up and checks the result."
                 data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-fox-implementer-standing-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-fox-implementer-standing-1024.webp"
@@ -140,6 +145,8 @@
                 data-lightbox-trigger
                 data-lb-title="Badger Orchestrator — Full-Body Helper"
                 data-lb-role="Leadership &amp; Strategy"
+                data-gif-src="../src/assets/orchard-vale/characters/animated/character-badger-orchestrator.gif"
+                data-gif-alt="Badger Orchestrator assigns work to Rabbit, Fox and Owl and checks off their tasks."
                 data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-badger-orchestrator-standing-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-badger-orchestrator-standing-1024.webp"
@@ -185,6 +192,8 @@
                 data-lightbox-trigger
                 data-lb-title="Owl Scholar — Full-Body Helper"
                 data-lb-role="Research &amp; Records"
+                data-gif-src="../src/assets/orchard-vale/characters/animated/character-owl-scholar.gif"
+                data-gif-alt="Owl Scholar examines a passage with a magnifying glass and verifies the source."
                 data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-owl-scholar-seated-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-owl-scholar-seated-1024.webp"
@@ -230,6 +239,8 @@
                 data-lightbox-trigger
                 data-lb-title="Rabbit Planner — Full-Body Helper"
                 data-lb-role="Leadership &amp; Strategy"
+                data-gif-src="../src/assets/orchard-vale/characters/animated/character-rabbit-planner.gif"
+                data-gif-alt="Rabbit Planner traces a route by hand between brass pins on the planning board."
                 data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-rabbit-planner-standing-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-rabbit-planner-standing-1024.webp"
@@ -275,6 +286,8 @@
                 data-lightbox-trigger
                 data-lb-title="Mouse Clerk — Full-Body Helper"
                 data-lb-role="Research &amp; Records"
+                data-gif-src="../src/assets/orchard-vale/characters/animated/character-mouse-clerk.gif"
+                data-gif-alt="Mouse Clerk writes an entry in ink and lifts the quill from the page."
                 data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-mouse-clerk-seated-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-mouse-clerk-seated-1024.webp"
@@ -320,6 +333,8 @@
                 data-lightbox-trigger
                 data-lb-title="Mole Engineer — Full-Body Helper"
                 data-lb-role="Build &amp; Engineering"
+                data-gif-src="../src/assets/orchard-vale/characters/animated/character-mole-engineer.gif"
+                data-gif-alt="Mole Engineer tests the machine and verifies each connection on the plan."
                 data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-mole-engineer-kneeling-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-mole-engineer-kneeling-1024.webp"
@@ -365,6 +380,8 @@
                 data-lightbox-trigger
                 data-lb-title="Robin Courier — Full-Body Helper"
                 data-lb-role="Operations &amp; Delivery"
+                data-gif-src="../src/assets/orchard-vale/characters/animated/character-robin-courier.gif"
+                data-gif-alt="Robin Courier announces a letter and marks it delivered on the sign."
                 data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-robin-courier-perched-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-robin-courier-perched-1024.webp"
@@ -410,6 +427,8 @@
                 data-lightbox-trigger
                 data-lb-title="Otter Success Steward — Full-Body Helper"
                 data-lb-role="Operations &amp; Delivery"
+                data-gif-src="../src/assets/orchard-vale/characters/animated/character-otter-success.gif"
+                data-gif-alt="Otter Success Steward marks a goal complete and presents a gold star medal."
                 data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-otter-success-standing-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-otter-success-standing-1024.webp"
@@ -455,6 +474,8 @@
                 data-lightbox-trigger
                 data-lb-title="Squirrel Resource Keeper — Full-Body Helper"
                 data-lb-role="Operations &amp; Delivery"
+                data-gif-src="../src/assets/orchard-vale/characters/animated/character-squirrel-resource-manager.gif"
+                data-gif-alt="Squirrel Resource Keeper tallies the supplies and stacks coins in the chest."
                 data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-squirrel-resource-manager-standing-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-squirrel-resource-manager-standing-1024.webp"
@@ -500,6 +521,8 @@
                 data-lightbox-trigger
                 data-lb-title="Deer Governance Steward — Full-Body Helper"
                 data-lb-role="Leadership &amp; Strategy"
+                data-gif-src="../src/assets/orchard-vale/characters/animated/character-deer-governance.gif"
+                data-gif-alt="Deer Governance Steward opens the rulebook, turns a page and checks a clause."
                 data-lb-variant="Full-Body 768×768 WebP"
                 data-lb-path="src/assets/orchard-vale/characters/fullbody/character-deer-governance-standing-1024.webp"
                 data-lb-src="../src/assets/orchard-vale/characters/fullbody/character-deer-governance-standing-1024.webp"
@@ -578,6 +601,7 @@
         <button type="button" class="ov-button ov-button--paper ov-button--sm" id="char-lb-next">Next &rarr;</button>
       </div>
       <div class="char-lb-group">
+        <button type="button" class="ov-button ov-button--sm" id="char-lb-motion" hidden>Play GIF</button>
         <button type="button" class="ov-button ov-button--brass ov-button--sm" id="char-lb-zoom" aria-pressed="false">100% Actual Size</button>
         <div class="surface-toggle" role="group" aria-label="Lightbox backdrop surface">
           <button type="button" class="surface-btn" data-lb-surface="parchment" aria-pressed="true">Parchment</button>

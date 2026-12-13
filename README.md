@@ -13,12 +13,12 @@ The goal is not to make a generic fantasy skin. The goal is to make serious inte
 ## Highlights
 
 - **Illustrated scenes** pair one of 10 woodland helpers with any of 20 backdrops. The [scene builder](demo/asset-pattern-library.html#recipes) previews daylight and lantern light, then copies the HTML for your project.
-- **Characters at work** report from the map, suggest the next task, tally the monthly budget, and carry the mail. Open the [Character Registry](demo/character-gallery.html) to meet each helper and inspect the artwork.
+- **Characters at work** include ten [transparent GIFs](src/assets/orchard-vale/characters/animated). Open the [Character Registry](demo/character-gallery.html) and choose **Play GIF** to watch Badger assign work, Rabbit map out a plan, or Otter award a gold star. **Show still** restores the illustration.
 - **Single-import theme architecture** import [src/theme/index.css](src/theme/index.css) and zero-dependency [src/theme/orchard-vale.js](src/theme/orchard-vale.js) (`window.OrchardVale`) with no build step required.
 - **Cascade-layered and subtree-safe**: tokens, base styles, components, and layouts live in `@layer ov.tokens, ov.base, ov.components, ov.layouts` scoped under `.ov-theme`, so app CSS overrides cleanly without specificity battles.
 - **WCAG AA contrast and craft utilities**: verified across 44 foreground/background pairs, with asset-backed framing (`.ov-panel--ornate`, `.ov-divider`, `.ov-icon-badge`, `.ov-chart-frame`, `.ov-empty-state`, `.ov-sprite--*`), accessible dialogs, tabs, toasts, print-safe rules, and reduced-motion support.
 - **Interactive demo suite**: all 12 demos plus [starter/index.html](starter/index.html) run on the shared theme with real vanilla JS interactivity and a unified `.ov-demo-bar` navigator.
-- **WebP-optimized asset pack** with 321 deliverables (225 SVG, 83 WebP, 13 PNG) indexed by both asset manifests. The 31.4 MiB runtime footprint is about 86% smaller than the original ~221 MiB. The [source archive](art-sources/) contains 74 raw PNG masters.
+- **331 indexed assets** include 225 SVGs, 83 WebPs, 13 PNGs and 10 GIFs. The registry loads animations on demand. The [source archive](art-sources/) contains 74 raw PNG masters.
 - **Developer specimen workbench**: browse, search, preview live motion, and copy ready-to-use snippets for all 301 non-character assets in [Asset Pattern Library](demo/asset-pattern-library.html).
 
 ## Demo Tour
@@ -36,7 +36,7 @@ Start with the [live demo directory](https://j-loquat.github.io/Orchard-Vale-The
 | [Guildhall Project Board](demo/guildhall-project-board.html) | A flagship 3-column interactive Kanban board (consolidating the former Guildhall Planner) with filters, card movement, task details, milestones, and activity feed. | [Open live](https://j-loquat.github.io/Orchard-Vale-Theme/demo/guildhall-project-board.html) |
 | [Scholar's Hollow Workbench](demo/scholars-hollow-workbench.html) | A research-and-writing workbench with interactive document editing, evidence cards, citations, fact-check controls, inline charts, and export actions. | [Open live](https://j-loquat.github.io/Orchard-Vale-Theme/demo/scholars-hollow-workbench.html) |
 | [Prosperity Grove Ledger](demo/prosperity-grove-ledger.html) | A finance and household-ledger dashboard with real multi-month math, live SVG income/expense and donut charts, goals, bills, and add-record dialog. | [Open live](https://j-loquat.github.io/Orchard-Vale-Theme/demo/prosperity-grove-ledger.html) |
-| [Character Registry](demo/character-gallery.html) | Meet ten helpers in their own settings and inspect their full-body illustrations and matching avatars. | [Open live](https://j-loquat.github.io/Orchard-Vale-Theme/demo/character-gallery.html) |
+| [Character Registry](demo/character-gallery.html) | Play each helper’s GIF in a painted scene, inspect artwork at full size and copy paths for GIFs, stills and avatars. | [Open live](https://j-loquat.github.io/Orchard-Vale-Theme/demo/character-gallery.html) |
 | [Asset Pattern Library](demo/asset-pattern-library.html) | A Developer Specimen Workbench exposing all 301 non-character assets with live search, copyable snippets, live motion playback, and composed UI recipes. | [Open live](https://j-loquat.github.io/Orchard-Vale-Theme/demo/asset-pattern-library.html) |
 | [Setup Guide](starter/index.html) | Three steps to create a themed HTML page, with copy-ready starter HTML, instructions for existing apps, and a request for coding assistants. | [Open live](https://j-loquat.github.io/Orchard-Vale-Theme/starter/index.html) |
 
@@ -82,13 +82,13 @@ Download the [Orchard Vale Research Report Kit](kits/orchard-research-report.zip
 
 ## Asset Families
 
-The reusable [runtime asset tree](src/assets/orchard-vale) occupies 31.4 MiB and includes 321 deliverables (225 SVG, 83 WebP, and 13 PNG). Machine-readable indexes live in `asset-manifest.json` and `asset-manifest.js`, and [art-sources/](art-sources/) contains 74 raw PNG masters.
+The [runtime asset tree](src/assets/orchard-vale) occupies 66.6 MiB, including 35.1 MiB of optional animated characters. The two indexes, `asset-manifest.json` and `asset-manifest.js`, describe every deliverable.
 
 | Family | Use |
 | --- | --- |
 | [Scenes](src/assets/orchard-vale/scenes) | 20 wide and ultrawide WebP illustrated backdrops for app shells, hero areas, workbenches, and dashboards. |
 | [Maps](src/assets/orchard-vale/maps) | 9 WebP village/district/route map backgrounds and 24 SVG pins, markers, controls, scale plaques, and compass assets. |
-| [Characters](src/assets/orchard-vale/characters) | 20 WebP assets (10 full-body helpers and 10 matching avatars) for rosters, comments, empty states, side panels, and contextual guidance. |
+| [Characters](src/assets/orchard-vale/characters) | Each of the ten helpers has a WebP portrait, a full-body WebP and a transparent 512 × 512 GIF showing the helper at work. |
 | [Heraldry](src/assets/orchard-vale/heraldry) | 17 WebP crests, seals, shield frames, approval marks, review marks, and app identity assets. |
 | [Icons](src/assets/orchard-vale/icons) | 58 practical SVG UI icons for actions, navigation, status, data, finance, infrastructure, exports, and workflow. |
 | [Motifs](src/assets/orchard-vale/motifs) | 49 domain SVG symbols for AI, CRM, finance, operations, productivity, project, and research screens. |
@@ -177,7 +177,7 @@ pets/
   Optional Codex pets that users can copy into their personal .codex directory.
 src/
   assets/orchard-vale/
-    321 optimized runtime assets (SVG, WebP, PNG) plus asset-manifest.json and asset-manifest.js.
+    331 runtime assets (SVG, WebP, PNG, GIF) plus asset-manifest.json and asset-manifest.js.
   theme/
     index.css                           Single-import theme entry point.
     orchard-vale.css                    Tokens, base surfaces, surface context, focus, motion, print.
